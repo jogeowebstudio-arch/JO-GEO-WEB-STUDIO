@@ -1,0 +1,5109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Contact JO-GEO Web Studio for website development, web applications, e-commerce, branding, photography, videography and digital solutions.">
+
+    <meta
+        name="theme-color"
+        content="#07111F">
+
+    <title>Contact | JO-GEO Web Studio</title>
+
+
+    <!-- =========================================================
+         BOOTSTRAP
+    ========================================================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+
+    <!-- =========================================================
+         BOOTSTRAP ICONS
+    ========================================================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+
+    <!-- =========================================================
+         GOOGLE FONT
+    ========================================================== -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <!-- =========================================================
+         MAIN CSS
+    ========================================================== -->
+
+    <style>
+
+        /* =========================================================
+           ROOT
+        ========================================================== */
+
+        :root {
+
+            --jgws-space: #07111F;
+            --jgws-space-2: #0B172A;
+            --jgws-space-3: #111C35;
+
+            --jgws-blue: #2563EB;
+            --jgws-blue-dark: #1D4ED8;
+
+            --jgws-cyan: #06B6D4;
+            --jgws-violet: #7C3AED;
+
+            --jgws-green: #22C55E;
+
+            --jgws-white: #F8FAFC;
+
+            --jgws-text: #E2E8F0;
+            --jgws-muted: #94A3B8;
+
+            --jgws-border: rgba(148,163,184,.15);
+
+            --jgws-header-height: 74px;
+
+        }
+
+
+        /* =========================================================
+           GLOBAL RESET
+        ========================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family:
+                "DM Sans",
+                sans-serif;
+
+            background:
+
+                radial-gradient(
+                    circle at 15% 10%,
+                    rgba(37,99,235,.10),
+                    transparent 28%
+                ),
+
+                radial-gradient(
+                    circle at 85% 30%,
+                    rgba(124,58,237,.08),
+                    transparent 28%
+                ),
+
+                var(--jgws-space);
+
+            color: var(--jgws-text);
+
+            overflow-x: hidden;
+
+        }
+
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            opacity: .28;
+
+            background-image:
+
+                linear-gradient(
+                    rgba(255,255,255,.018) 1px,
+                    transparent 1px
+                ),
+
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,.018) 1px,
+                    transparent 1px
+                );
+
+            background-size: 55px 55px;
+
+            z-index: -2;
+
+        }
+
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+
+        button,
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+        }
+
+
+        /* =========================================================
+           TOP LED
+        ========================================================== */
+
+        .jgws-top-led {
+
+            height: 2px;
+
+            width: 100%;
+
+            background:
+
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    var(--jgws-blue),
+                    var(--jgws-cyan),
+                    var(--jgws-violet),
+                    var(--jgws-blue),
+                    transparent
+                );
+
+            background-size: 250% 100%;
+
+            animation:
+                jgwsLed 5s linear infinite;
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            z-index: 99999;
+
+            box-shadow:
+                0 0 15px
+                rgba(37,99,235,.8);
+
+        }
+
+
+        @keyframes jgwsLed {
+
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 250% 0;
+            }
+
+        }
+
+
+        /* =========================================================
+           HEADER
+        ========================================================== */
+
+        .jgws-header {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 9999;
+
+            width: 100%;
+
+            min-height:
+                var(--jgws-header-height);
+
+            background:
+
+                linear-gradient(
+                    100deg,
+                    #07111f 0%,
+                    #0b172a 50%,
+                    #111c3a 100%
+                );
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,.08);
+
+            box-shadow:
+                0 8px 30px
+                rgba(0,0,0,.18);
+
+            transition:
+                box-shadow .3s ease,
+                background .3s ease;
+
+        }
+
+
+        .jgws-header.scrolled {
+
+            box-shadow:
+                0 12px 40px
+                rgba(0,0,0,.35);
+
+        }
+
+
+        .jgws-header::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: -100px;
+            left: 12%;
+
+            width: 300px;
+            height: 220px;
+
+            background:
+                rgba(37,99,235,.18);
+
+            filter:
+                blur(80px);
+
+            pointer-events: none;
+
+        }
+
+
+        .jgws-header-inner {
+
+            position: relative;
+
+            z-index: 2;
+
+            min-height:
+                var(--jgws-header-height);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+
+        }
+
+
+        /* =========================================================
+           LOGO
+        ========================================================== */
+
+        .jgws-logo {
+
+            flex: 0 0 auto;
+
+            display: flex;
+
+            align-items: center;
+
+            width: 185px;
+
+            color: white;
+
+            transition:
+                transform .25s ease;
+
+        }
+
+
+        .jgws-logo:hover {
+
+            color: white;
+
+            transform:
+                translateY(-1px);
+
+        }
+
+
+        .jgws-logo-img {
+
+            display: block;
+
+            width: 175px;
+
+            height: auto;
+
+            max-height: 58px;
+
+            object-fit: contain;
+
+        }
+
+
+        /* =========================================================
+           DESKTOP SEARCH
+        ========================================================== */
+
+        .jgws-search {
+
+            flex:
+                1 1 300px;
+
+            width: 100%;
+
+            max-width: 390px;
+
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+
+            border:
+                1px solid
+                rgba(255,255,255,.10);
+
+            border-radius: 11px;
+
+            background:
+                rgba(255,255,255,.055);
+
+            overflow: hidden;
+
+            transition:
+                border-color .25s ease,
+                background .25s ease,
+                box-shadow .25s ease;
+
+        }
+
+
+        .jgws-search:focus-within {
+
+            border-color:
+                rgba(6,182,212,.45);
+
+            background:
+                rgba(255,255,255,.075);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(6,182,212,.08);
+
+        }
+
+
+        .jgws-search-icon {
+
+            width: 40px;
+
+            flex:
+                0 0 40px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color:
+                #64748b;
+
+        }
+
+
+        .jgws-search input {
+
+            flex: 1;
+
+            min-width: 0;
+
+            height: 100%;
+
+            padding:
+                0 5px;
+
+            border: 0;
+
+            outline: 0;
+
+            color: white;
+
+            background: transparent;
+
+            font-size: 13px;
+
+        }
+
+
+        .jgws-search input::placeholder {
+            color: #64748b;
+        }
+
+
+        .jgws-search button {
+
+            flex:
+                0 0 auto;
+
+            height: 32px;
+
+            margin-right: 5px;
+
+            padding:
+                0 13px;
+
+            border: 0;
+
+            border-radius: 8px;
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    var(--jgws-blue),
+                    var(--jgws-cyan)
+                );
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                transform .2s ease,
+                filter .2s ease;
+
+        }
+
+
+        .jgws-search button:hover {
+
+            transform:
+                translateY(-1px);
+
+            filter:
+                brightness(1.08);
+
+        }
+
+
+        /* =========================================================
+           DESKTOP NAV
+        ========================================================== */
+
+        .jgws-nav {
+
+            flex:
+                0 0 auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 3px;
+
+            margin-left: auto;
+
+        }
+
+
+        .jgws-nav-link {
+
+            position: relative;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 5px;
+
+            min-height: 42px;
+
+            padding:
+                0 10px;
+
+            border-radius: 9px;
+
+            color:
+                #cbd5e1;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+
+            transition:
+                color .2s ease,
+                background .2s ease;
+
+        }
+
+
+        .jgws-nav-link:hover,
+        .jgws-nav-link.active {
+
+            color: white;
+
+            background:
+                rgba(255,255,255,.065);
+
+        }
+
+
+        .jgws-chevron {
+
+            font-size: 10px;
+
+            transition:
+                transform .25s ease;
+
+        }
+
+
+        .jgws-dropdown {
+
+            position: relative;
+
+        }
+
+
+        .jgws-dropdown:hover
+        .jgws-chevron {
+
+            transform:
+                rotate(180deg);
+
+        }
+
+
+        /* =========================================================
+           DROPDOWN
+        ========================================================== */
+
+        .jgws-dropdown-menu {
+
+            position: absolute;
+
+            top:
+                calc(100% + 10px);
+
+            left: 50%;
+
+            width: 285px;
+
+            padding: 8px;
+
+            transform:
+                translate(-50%, 8px);
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            border:
+                1px solid
+                rgba(255,255,255,.10);
+
+            border-radius: 14px;
+
+            background:
+
+                linear-gradient(
+                    155deg,
+                    rgba(7,17,31,.98),
+                    rgba(17,28,53,.98)
+                );
+
+            box-shadow:
+                0 20px 55px
+                rgba(0,0,0,.42);
+
+            backdrop-filter:
+                blur(18px);
+
+            -webkit-backdrop-filter:
+                blur(18px);
+
+            transition:
+                opacity .2s ease,
+                visibility .2s ease,
+                transform .2s ease;
+
+        }
+
+
+        .jgws-dropdown:hover
+        .jgws-dropdown-menu {
+
+            opacity: 1;
+
+            visibility: visible;
+
+            transform:
+                translate(-50%,0);
+
+        }
+
+
+        .jgws-dropdown-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            padding:
+                10px 11px;
+
+            border-radius: 9px;
+
+            color:
+                #cbd5e1;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition:
+                color .2s ease,
+                background .2s ease,
+                transform .2s ease;
+
+        }
+
+
+        .jgws-dropdown-item i {
+
+            flex:
+                0 0 20px;
+
+            color:
+                #67e8f9;
+
+            font-size: 14px;
+
+        }
+
+
+        .jgws-dropdown-item:hover {
+
+            color: white;
+
+            background:
+                rgba(255,255,255,.07);
+
+            transform:
+                translateX(2px);
+
+        }
+
+
+        /* =========================================================
+           START BUTTON
+        ========================================================== */
+
+        .jgws-start {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            min-height: 42px;
+
+            margin-left: 6px;
+
+            padding:
+                0 15px;
+
+            border:
+                1px solid
+                rgba(103,232,249,.22);
+
+            border-radius: 10px;
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    var(--jgws-blue),
+                    var(--jgws-cyan)
+                );
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+
+            box-shadow:
+                0 7px 22px
+                rgba(37,99,235,.18);
+
+            transition:
+                transform .2s ease,
+                box-shadow .2s ease,
+                filter .2s ease;
+
+        }
+
+
+        .jgws-start:hover {
+
+            color: white;
+
+            transform:
+                translateY(-1px);
+
+            filter:
+                brightness(1.07);
+
+            box-shadow:
+                0 10px 28px
+                rgba(37,99,235,.28);
+
+        }
+
+
+        /* =========================================================
+           MOBILE BUTTON
+        ========================================================== */
+
+        .jgws-menu-btn {
+
+            display: none;
+
+            flex:
+                0 0 auto;
+
+            width: 44px;
+
+            height: 44px;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-left: auto;
+
+            border:
+                1px solid
+                rgba(255,255,255,.11);
+
+            border-radius: 11px;
+
+            color: white;
+
+            background:
+                rgba(255,255,255,.055);
+
+            font-size: 23px;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =========================================================
+           MOBILE OVERLAY
+        ========================================================== */
+
+        .jgws-mobile-overlay {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 10000;
+
+            background:
+                rgba(0,0,0,.68);
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition:
+                opacity .3s ease,
+                visibility .3s ease;
+
+        }
+
+
+        .jgws-mobile-overlay.active {
+
+            opacity: 1;
+
+            visibility: visible;
+
+        }
+
+
+        /* =========================================================
+           MOBILE SIDE MENU
+        ========================================================== */
+
+        .jgws-mobile-menu {
+
+            position: fixed;
+
+            top: 0;
+
+            right: 0;
+
+            z-index: 10001;
+
+            width:
+                min(390px,92vw);
+
+            height: 100dvh;
+
+            padding:
+                22px 20px 30px;
+
+            overflow-y: auto;
+
+            background:
+
+                linear-gradient(
+                    155deg,
+                    #07111f 0%,
+                    #0b172a 55%,
+                    #111c35 100%
+                );
+
+            border-left:
+                1px solid
+                rgba(255,255,255,.10);
+
+            box-shadow:
+                -20px 0 60px
+                rgba(0,0,0,.35);
+
+            transform:
+                translateX(105%);
+
+            transition:
+                transform .35s
+                cubic-bezier(.4,0,.2,1);
+
+        }
+
+
+        .jgws-mobile-menu.active {
+
+            transform:
+                translateX(0);
+
+        }
+
+
+        .jgws-mobile-top {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 24px;
+
+        }
+
+
+        .jgws-mobile-top
+        .jgws-logo {
+
+            width: auto;
+
+        }
+
+
+        .jgws-mobile-top
+        .jgws-logo-img {
+
+            width: 155px;
+
+            max-height: 52px;
+
+        }
+
+
+        .jgws-mobile-close {
+
+            width: 42px;
+
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border:
+                1px solid
+                rgba(255,255,255,.10);
+
+            border-radius: 10px;
+
+            color: white;
+
+            background:
+                rgba(255,255,255,.055);
+
+            cursor: pointer;
+
+        }
+
+
+        .jgws-mobile-search {
+
+            height: 46px;
+
+            display: flex;
+
+            align-items: center;
+
+            margin-bottom: 18px;
+
+            border:
+                1px solid
+                rgba(255,255,255,.10);
+
+            border-radius: 11px;
+
+            background:
+                rgba(255,255,255,.055);
+
+        }
+
+
+        .jgws-mobile-search > i {
+
+            width: 42px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #64748b;
+
+        }
+
+
+        .jgws-mobile-search input {
+
+            flex: 1;
+
+            height: 100%;
+
+            border: 0;
+
+            outline: 0;
+
+            color: white;
+
+            background: transparent;
+
+            padding:
+                0 12px;
+
+        }
+
+
+        .jgws-mobile-link {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            width: 100%;
+
+            min-height: 48px;
+
+            padding:
+                0 13px;
+
+            margin-bottom: 3px;
+
+            border-radius: 10px;
+
+            color:
+                #cbd5e1;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+        }
+
+
+        .jgws-mobile-link:hover,
+        .jgws-mobile-link.active {
+
+            color: white;
+
+            background:
+                rgba(255,255,255,.065);
+
+        }
+
+
+        .jgws-mobile-services {
+
+            margin-bottom: 3px;
+
+        }
+
+
+        .jgws-mobile-services-title {
+
+            width: 100%;
+
+            min-height: 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding:
+                0 13px;
+
+            border: 0;
+
+            border-radius: 10px;
+
+            color:
+                #cbd5e1;
+
+            background: transparent;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+        }
+
+
+        .jgws-mobile-services-title
+        span {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .jgws-mobile-service-list {
+
+            display: none;
+
+            padding:
+                4px 0 8px 18px;
+
+        }
+
+
+        .jgws-mobile-services.open
+        .jgws-mobile-service-list {
+
+            display: block;
+
+        }
+
+
+        .jgws-mobile-service-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding:
+                11px 10px;
+
+            color:
+                #94a3b8;
+
+            font-size: 12px;
+
+        }
+
+
+        .jgws-mobile-service-item:hover {
+
+            color: white;
+
+        }
+
+
+        .jgws-mobile-start {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            min-height: 48px;
+
+            margin-top: 18px;
+
+            border-radius: 10px;
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    var(--jgws-blue),
+                    var(--jgws-cyan)
+                );
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================== */
+
+        .jgws-hero {
+
+            position: relative;
+
+            min-height:
+                calc(100vh - 76px);
+
+            display: flex;
+
+            align-items: center;
+
+            padding:
+                90px 0 80px;
+
+            overflow: hidden;
+
+        }
+
+
+        .jgws-hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 520px;
+
+            height: 520px;
+
+            left: -220px;
+
+            top: 10%;
+
+            background:
+                rgba(37,99,235,.13);
+
+            filter:
+                blur(100px);
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+        }
+
+
+        .jgws-hero::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 480px;
+
+            height: 480px;
+
+            right: -200px;
+
+            bottom: -120px;
+
+            background:
+                rgba(124,58,237,.14);
+
+            filter:
+                blur(100px);
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+        }
+
+
+        .jgws-hero-content {
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .jgws-eyebrow {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            margin-bottom: 20px;
+
+            color:
+                #67e8f9;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing:
+                2px;
+
+        }
+
+
+        .jgws-eyebrow::before {
+
+            content: "";
+
+            width: 34px;
+
+            height: 1px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--jgws-cyan),
+                    var(--jgws-blue)
+                );
+
+        }
+
+
+        .jgws-hero h1 {
+
+            max-width: 760px;
+
+            font-size:
+                clamp(48px,6vw,88px);
+
+            line-height: .98;
+
+            letter-spacing:
+                -4px;
+
+            font-weight: 800;
+
+            color: white;
+
+            margin-bottom: 26px;
+
+        }
+
+
+        .jgws-gradient-text {
+
+            background:
+
+                linear-gradient(
+                    100deg,
+                    #ffffff,
+                    #67e8f9,
+                    #818cf8
+                );
+
+            -webkit-background-clip:
+                text;
+
+            background-clip:
+                text;
+
+            color: transparent;
+
+        }
+
+
+        .jgws-hero-copy {
+
+            max-width: 650px;
+
+            color:
+                #94a3b8;
+
+            font-size: 17px;
+
+            line-height: 1.85;
+
+            margin-bottom: 34px;
+
+        }
+
+
+        .jgws-hero-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+        }
+
+
+        .jgws-btn {
+
+            min-height: 52px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            padding:
+                0 22px;
+
+            border-radius: 10px;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing:
+                .4px;
+
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease,
+                filter .25s ease;
+
+        }
+
+
+        .jgws-btn-primary {
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    var(--jgws-blue),
+                    var(--jgws-cyan)
+                );
+
+            box-shadow:
+                0 12px 35px
+                rgba(37,99,235,.24);
+
+        }
+
+
+        .jgws-btn-primary:hover {
+
+            color: white;
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 18px 40px
+                rgba(37,99,235,.34);
+
+        }
+
+
+        .jgws-btn-secondary {
+
+            color:
+                #e2e8f0;
+
+            border:
+                1px solid
+                rgba(255,255,255,.13);
+
+            background:
+                rgba(255,255,255,.045);
+
+            backdrop-filter:
+                blur(10px);
+
+        }
+
+
+        .jgws-btn-secondary:hover {
+
+            color: white;
+
+            transform:
+                translateY(-3px);
+
+            border-color:
+                rgba(103,232,249,.30);
+
+            background:
+                rgba(255,255,255,.075);
+
+        }
+
+
+        /* =========================================================
+           HERO CONTACT VISUAL
+        ========================================================== */
+
+        .jgws-contact-visual {
+
+            position: relative;
+
+            min-height: 510px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            perspective: 1200px;
+
+        }
+
+
+        .jgws-contact-glow {
+
+            position: absolute;
+
+            width: 320px;
+
+            height: 320px;
+
+            border-radius: 50%;
+
+            background:
+
+                radial-gradient(
+                    circle,
+                    rgba(37,99,235,.30),
+                    rgba(6,182,212,.12),
+                    transparent 70%
+                );
+
+            filter:
+                blur(10px);
+
+            animation:
+                contactGlow 5s ease-in-out infinite;
+
+        }
+
+
+        @keyframes contactGlow {
+
+            0%,
+            100% {
+
+                transform:
+                    scale(.92);
+
+                opacity: .65;
+
+            }
+
+            50% {
+
+                transform:
+                    scale(1.12);
+
+                opacity: 1;
+
+            }
+
+        }
+
+
+        .jgws-contact-orbit {
+
+            position: absolute;
+
+            width: 390px;
+
+            height: 390px;
+
+            border:
+                1px solid
+                rgba(103,232,249,.18);
+
+            border-radius: 50%;
+
+            transform:
+                rotateX(65deg)
+                rotateZ(-20deg);
+
+            animation:
+                contactOrbit 14s linear infinite;
+
+        }
+
+
+        .jgws-contact-orbit::before,
+        .jgws-contact-orbit::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 11px;
+
+            height: 11px;
+
+            border-radius: 50%;
+
+            background:
+                var(--jgws-cyan);
+
+            box-shadow:
+                0 0 20px
+                rgba(6,182,212,.9);
+
+        }
+
+
+        .jgws-contact-orbit::before {
+
+            top: -5px;
+
+            left: 50%;
+
+        }
+
+
+        .jgws-contact-orbit::after {
+
+            right: 25px;
+
+            bottom: 25px;
+
+            background:
+                var(--jgws-violet);
+
+            box-shadow:
+                0 0 20px
+                rgba(124,58,237,.9);
+
+        }
+
+
+        @keyframes contactOrbit {
+
+            from {
+
+                transform:
+                    rotateX(65deg)
+                    rotateZ(0deg);
+
+            }
+
+            to {
+
+                transform:
+                    rotateX(65deg)
+                    rotateZ(360deg);
+
+            }
+
+        }
+
+
+        .jgws-contact-card {
+
+            position: relative;
+
+            z-index: 4;
+
+            width: 300px;
+
+            height: 350px;
+
+            padding: 25px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            border:
+                1px solid
+                rgba(255,255,255,.14);
+
+            border-radius: 30px;
+
+            background:
+
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.10),
+                    rgba(255,255,255,.025)
+                );
+
+            box-shadow:
+
+                0 30px 80px
+                rgba(0,0,0,.40),
+
+                inset 0 1px 0
+                rgba(255,255,255,.12);
+
+            backdrop-filter:
+                blur(25px);
+
+            -webkit-backdrop-filter:
+                blur(25px);
+
+            transform:
+                rotateY(-7deg)
+                rotateX(4deg);
+
+            animation:
+                contactFloat 5s ease-in-out infinite;
+
+        }
+
+
+        @keyframes contactFloat {
+
+            0%,
+            100% {
+
+                transform:
+                    translateY(0)
+                    rotateY(-7deg)
+                    rotateX(4deg);
+
+            }
+
+            50% {
+
+                transform:
+                    translateY(-15px)
+                    rotateY(5deg)
+                    rotateX(-3deg);
+
+            }
+
+        }
+
+
+        .jgws-contact-icon {
+
+            position: relative;
+
+            width: 125px;
+
+            height: 125px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-bottom: 25px;
+
+            border:
+                1px solid
+                rgba(103,232,249,.35);
+
+            border-radius: 50%;
+
+            background:
+
+                radial-gradient(
+                    circle at 35% 25%,
+                    rgba(255,255,255,.16),
+                    rgba(37,99,235,.12),
+                    rgba(7,17,31,.7)
+                );
+
+            box-shadow:
+
+                0 0 45px
+                rgba(37,99,235,.24),
+
+                inset 0 0 30px
+                rgba(6,182,212,.10);
+
+        }
+
+
+        .jgws-contact-icon::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: -12px;
+
+            border:
+                1px solid
+                rgba(103,232,249,.16);
+
+            border-radius: 50%;
+
+            animation:
+                iconRing 3s ease-in-out infinite;
+
+        }
+
+
+        @keyframes iconRing {
+
+            0%,
+            100% {
+
+                transform:
+                    scale(.92);
+
+                opacity: .4;
+
+            }
+
+            50% {
+
+                transform:
+                    scale(1.08);
+
+                opacity: 1;
+
+            }
+
+        }
+
+
+        .jgws-contact-icon i {
+
+            font-size: 58px;
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #67e8f9,
+                    #818cf8
+                );
+
+            -webkit-background-clip:
+                text;
+
+            background-clip:
+                text;
+
+            color: transparent;
+
+            filter:
+                drop-shadow(
+                    0 0 15px
+                    rgba(6,182,212,.35)
+                );
+
+        }
+
+
+        .jgws-contact-card h3 {
+
+            color: white;
+
+            font-size: 23px;
+
+            font-weight: 800;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .jgws-contact-card p {
+
+            max-width: 230px;
+
+            color:
+                #94a3b8;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+            margin-bottom: 0;
+
+        }
+
+
+        .jgws-floating-icon {
+
+            position: absolute;
+
+            z-index: 6;
+
+            width: 50px;
+
+            height: 50px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border:
+                1px solid
+                rgba(255,255,255,.13);
+
+            border-radius: 14px;
+
+            color: white;
+
+            background:
+                rgba(7,17,31,.75);
+
+            backdrop-filter:
+                blur(12px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(0,0,0,.30);
+
+            font-size: 20px;
+
+        }
+
+
+        .jgws-float-phone {
+
+            left: 3%;
+
+            top: 21%;
+
+            color:
+                #67e8f9;
+
+            animation:
+                smallFloat 4s ease-in-out infinite;
+
+        }
+
+
+        .jgws-float-mail {
+
+            right: 4%;
+
+            top: 29%;
+
+            color:
+                #a78bfa;
+
+            animation:
+                smallFloat 4.5s ease-in-out infinite;
+
+        }
+
+
+        .jgws-float-whatsapp {
+
+            left: 12%;
+
+            bottom: 18%;
+
+            color:
+                #4ade80;
+
+            animation:
+                smallFloat 5s ease-in-out infinite;
+
+        }
+
+
+        @keyframes smallFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+        }
+
+
+        /* =========================================================
+           SECTION
+        ========================================================== */
+
+        .jgws-section {
+
+            position: relative;
+
+            padding:
+                105px 0;
+
+        }
+
+
+        .jgws-section-header {
+
+            max-width: 760px;
+
+            margin:
+                0 auto 50px;
+
+            text-align: center;
+
+        }
+
+
+        .jgws-label {
+
+            margin-bottom: 13px;
+
+            color:
+                #67e8f9;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing:
+                2.2px;
+
+        }
+
+
+        .jgws-section-header h2 {
+
+            color: white;
+
+            font-size:
+                clamp(34px,4vw,54px);
+
+            line-height: 1.05;
+
+            letter-spacing:
+                -2px;
+
+            font-weight: 800;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .jgws-section-header p {
+
+            color:
+                #94a3b8;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+        }
+
+
+        /* =========================================================
+           CONTACT CARDS
+        ========================================================== */
+
+        .jgws-contact-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4,1fr);
+
+            gap: 18px;
+
+        }
+
+
+        .jgws-info-card {
+
+            position: relative;
+
+            min-height: 205px;
+
+            padding: 25px;
+
+            overflow: hidden;
+
+            border:
+                1px solid
+                rgba(255,255,255,.09);
+
+            border-radius: 20px;
+
+            background:
+
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.065),
+                    rgba(255,255,255,.025)
+                );
+
+            transition:
+                transform .3s ease,
+                border-color .3s ease,
+                box-shadow .3s ease;
+
+        }
+
+
+        .jgws-info-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+
+            left: -100%;
+
+            width: 100%;
+
+            height: 2px;
+
+            background:
+
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    var(--jgws-blue),
+                    var(--jgws-cyan),
+                    var(--jgws-violet),
+                    transparent
+                );
+
+            transition:
+                left .5s ease;
+
+        }
+
+
+        .jgws-info-card:hover::before {
+
+            left: 100%;
+
+        }
+
+
+        .jgws-info-card:hover {
+
+            transform:
+                translateY(-7px);
+
+            border-color:
+                rgba(103,232,249,.20);
+
+            box-shadow:
+                0 25px 55px
+                rgba(0,0,0,.24);
+
+        }
+
+
+        .jgws-info-icon {
+
+            width: 48px;
+
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-bottom: 20px;
+
+            border:
+                1px solid
+                rgba(103,232,249,.15);
+
+            border-radius: 13px;
+
+            color:
+                #67e8f9;
+
+            background:
+                rgba(6,182,212,.07);
+
+            font-size: 20px;
+
+        }
+
+
+        .jgws-info-card h3 {
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: 800;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .jgws-info-card p {
+
+            color:
+                #94a3b8;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+            margin-bottom: 13px;
+
+        }
+
+
+        .jgws-info-card a {
+
+            color:
+                #67e8f9;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =========================================================
+           FORM SECTION
+        ========================================================== */
+
+        .jgws-form-wrap {
+
+            display: grid;
+
+            grid-template-columns:
+                .75fr 1.25fr;
+
+            gap: 25px;
+
+            align-items: stretch;
+
+        }
+
+
+        .jgws-form-intro,
+        .jgws-form-card {
+
+            border:
+                1px solid
+                rgba(255,255,255,.09);
+
+            border-radius: 24px;
+
+            background:
+
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.065),
+                    rgba(255,255,255,.025)
+                );
+
+            box-shadow:
+                0 25px 70px
+                rgba(0,0,0,.20);
+
+        }
+
+
+        .jgws-form-intro {
+
+            position: relative;
+
+            padding: 38px;
+
+            overflow: hidden;
+
+        }
+
+
+        .jgws-form-intro::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 220px;
+
+            height: 220px;
+
+            right: -100px;
+
+            bottom: -100px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(37,99,235,.15);
+
+            filter:
+                blur(45px);
+
+        }
+
+
+        .jgws-form-intro h3 {
+
+            color: white;
+
+            font-size: 30px;
+
+            line-height: 1.15;
+
+            font-weight: 800;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .jgws-form-intro > p {
+
+            color:
+                #94a3b8;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .jgws-check {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 11px;
+
+            margin-bottom: 16px;
+
+            color:
+                #cbd5e1;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+        }
+
+
+        .jgws-check i {
+
+            flex:
+                0 0 auto;
+
+            color:
+                #4ade80;
+
+            margin-top: 2px;
+
+        }
+
+
+        .jgws-form-card {
+
+            padding: 35px;
+
+        }
+
+
+        .jgws-form-card h3 {
+
+            color: white;
+
+            font-size: 23px;
+
+            font-weight: 800;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .jgws-form-group {
+
+            margin-bottom: 17px;
+
+        }
+
+
+        .jgws-form-group label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            color:
+                #cbd5e1;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+        }
+
+
+        .jgws-form-control {
+
+            width: 100%;
+
+            min-height: 50px;
+
+            padding:
+                12px 14px;
+
+            border:
+                1px solid
+                rgba(255,255,255,.10);
+
+            border-radius: 10px;
+
+            outline: none;
+
+            color: white;
+
+            background:
+                rgba(255,255,255,.045);
+
+            font-size: 13px;
+
+            transition:
+                border-color .2s ease,
+                box-shadow .2s ease,
+                background .2s ease;
+
+        }
+
+
+        textarea.jgws-form-control {
+
+            min-height: 125px;
+
+            resize: vertical;
+
+        }
+
+
+        .jgws-form-control::placeholder {
+
+            color:
+                #64748b;
+
+        }
+
+
+        .jgws-form-control:focus {
+
+            border-color:
+                rgba(6,182,212,.48);
+
+            background:
+                rgba(255,255,255,.06);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(6,182,212,.07);
+
+        }
+
+
+        .jgws-submit {
+
+            width: 100%;
+
+            min-height: 53px;
+
+            border: 0;
+
+            border-radius: 10px;
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    var(--jgws-blue),
+                    var(--jgws-cyan)
+                );
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 12px 30px
+                rgba(37,99,235,.20);
+
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease;
+
+        }
+
+
+        .jgws-submit:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 18px 35px
+                rgba(37,99,235,.30);
+
+        }
+
+
+        /* =========================================================
+           CTA
+        ========================================================== */
+
+        .jgws-final-cta {
+
+            position: relative;
+
+            overflow: hidden;
+
+            padding:
+                80px 30px;
+
+            text-align: center;
+
+            border:
+                1px solid
+                rgba(103,232,249,.13);
+
+            border-radius: 28px;
+
+            background:
+
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(37,99,235,.18),
+                    transparent 35%
+                ),
+
+                radial-gradient(
+                    circle at 80% 80%,
+                    rgba(124,58,237,.18),
+                    transparent 35%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    rgba(255,255,255,.055),
+                    rgba(255,255,255,.018)
+                );
+
+        }
+
+
+        .jgws-final-cta h2 {
+
+            max-width: 800px;
+
+            margin:
+                0 auto 15px;
+
+            color: white;
+
+            font-size:
+                clamp(34px,5vw,62px);
+
+            line-height: 1;
+
+            letter-spacing:
+                -2.5px;
+
+            font-weight: 800;
+
+        }
+
+
+        .jgws-final-cta p {
+
+            max-width: 620px;
+
+            margin:
+                0 auto 28px;
+
+            color:
+                #94a3b8;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================== */
+
+        .jgws-footer {
+
+            padding:
+                70px 0 25px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,.07);
+
+            background:
+                rgba(0,0,0,.14);
+
+        }
+
+
+        .jgws-footer-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1.5fr 1fr 1fr 1fr;
+
+            gap: 40px;
+
+            padding-bottom: 50px;
+
+        }
+
+
+        .jgws-footer-logo img {
+
+            width: 190px;
+
+            max-height: 65px;
+
+            object-fit: contain;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .jgws-footer-brand p {
+
+            max-width: 330px;
+
+            color:
+                #64748b;
+
+            font-size: 12px;
+
+            line-height: 1.8;
+
+        }
+
+
+        .jgws-footer h4 {
+
+            color: white;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing:
+                1px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .jgws-footer a {
+
+            display: block;
+
+            width: fit-content;
+
+            margin-bottom: 10px;
+
+            color:
+                #64748b;
+
+            font-size: 12px;
+
+            transition:
+                color .2s ease,
+                transform .2s ease;
+
+        }
+
+
+        .jgws-footer a:hover {
+
+            color:
+                #67e8f9;
+
+            transform:
+                translateX(3px);
+
+        }
+
+
+        .jgws-footer-bottom {
+
+            padding-top: 22px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,.07);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            color:
+                #475569;
+
+            font-size: 10px;
+
+            letter-spacing:
+                .5px;
+
+        }
+
+
+        /* =========================================================
+           FLOATING WHATSAPP
+        ========================================================== */
+
+        .jgws-whatsapp {
+
+            position: fixed;
+
+            right: 24px;
+
+            bottom: 24px;
+
+            z-index: 9000;
+
+            width: 58px;
+
+            height: 58px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            color: white;
+
+            background:
+                #25D366;
+
+            font-size: 27px;
+
+            box-shadow:
+                0 12px 35px
+                rgba(37,211,102,.30);
+
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease;
+
+        }
+
+
+        .jgws-whatsapp:hover {
+
+            color: white;
+
+            transform:
+                translateY(-5px)
+                scale(1.04);
+
+            box-shadow:
+                0 18px 45px
+                rgba(37,211,102,.40);
+
+        }
+
+
+        /* =========================================================
+           SCROLL REVEAL
+        ========================================================== */
+
+        .jgws-reveal {
+
+            opacity: 0;
+
+            transform:
+                translateY(35px);
+
+            transition:
+                opacity .8s ease,
+                transform .8s ease;
+
+        }
+
+
+        .jgws-reveal.show {
+
+            opacity: 1;
+
+            transform:
+                translateY(0);
+
+        }
+
+
+        /* =========================================================
+           TABLET
+        ========================================================== */
+
+        @media (max-width: 1100px) {
+
+            .jgws-search {
+                max-width: 300px;
+            }
+
+            .jgws-nav-link {
+                padding: 0 7px;
+                font-size: 12px;
+            }
+
+            .jgws-start {
+                padding: 0 11px;
+            }
+
+            .jgws-contact-grid {
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+        }
+
+
+        /* =========================================================
+           MOBILE NAV
+        ========================================================== */
+
+        @media (max-width: 820px) {
+
+            .jgws-header {
+                --jgws-header-height: 68px;
+            }
+
+            .jgws-header-inner {
+                min-height: 68px;
+            }
+
+            .jgws-search,
+            .jgws-nav {
+                display: none;
+            }
+
+            .jgws-menu-btn {
+                display: flex;
+            }
+
+            .jgws-logo {
+                width: 170px;
+            }
+
+            .jgws-logo-img {
+                width: 160px;
+            }
+
+            .jgws-hero {
+                min-height: auto;
+                padding:
+                    80px 0 65px;
+            }
+
+            .jgws-hero h1 {
+                font-size:
+                    clamp(44px,9vw,65px);
+            }
+
+            .jgws-contact-visual {
+                min-height: 460px;
+            }
+
+            .jgws-form-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .jgws-footer-grid {
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+        }
+
+
+        /* =========================================================
+           MOBILE
+        ========================================================== */
+
+        @media (max-width: 600px) {
+
+            .jgws-header {
+                --jgws-header-height: 64px;
+            }
+
+            .jgws-header-inner {
+                min-height: 64px;
+            }
+
+            .jgws-header
+            .container-fluid {
+
+                padding-left:
+                    13px !important;
+
+                padding-right:
+                    13px !important;
+
+            }
+
+            .jgws-logo {
+                width: 155px;
+            }
+
+            .jgws-logo-img {
+                width: 150px;
+                max-height: 48px;
+            }
+
+            .jgws-menu-btn {
+                width: 42px;
+                height: 42px;
+            }
+
+            .jgws-hero {
+                padding:
+                    65px 0 45px;
+            }
+
+            .jgws-hero h1 {
+                font-size:
+                    clamp(40px,12vw,56px);
+
+                letter-spacing:
+                    -2.5px;
+            }
+
+            .jgws-hero-copy {
+                font-size: 14px;
+            }
+
+            .jgws-hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .jgws-btn {
+                width: 100%;
+            }
+
+            .jgws-contact-visual {
+                min-height: 420px;
+                margin-top: 20px;
+            }
+
+            .jgws-contact-card {
+                width: 270px;
+                height: 320px;
+            }
+
+            .jgws-contact-orbit {
+                width: 330px;
+                height: 330px;
+            }
+
+            .jgws-contact-glow {
+                width: 270px;
+                height: 270px;
+            }
+
+            .jgws-floating-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 18px;
+            }
+
+            .jgws-float-phone {
+                left: 1%;
+            }
+
+            .jgws-float-mail {
+                right: 1%;
+            }
+
+            .jgws-float-whatsapp {
+                left: 5%;
+            }
+
+            .jgws-section {
+                padding:
+                    70px 0;
+            }
+
+            .jgws-section-header {
+                margin-bottom: 35px;
+            }
+
+            .jgws-section-header h2 {
+                font-size: 32px;
+            }
+
+            .jgws-contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .jgws-form-intro,
+            .jgws-form-card {
+                padding: 25px;
+            }
+
+            .jgws-footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .jgws-footer-bottom {
+                display: block;
+                line-height: 1.9;
+            }
+
+            .jgws-whatsapp {
+                width: 52px;
+                height: 52px;
+                right: 17px;
+                bottom: 17px;
+            }
+
+        }
+
+
+        /* =========================================================
+           VERY SMALL PHONES
+        ========================================================== */
+
+        @media (max-width: 380px) {
+
+            .jgws-logo {
+                width: 140px;
+            }
+
+            .jgws-logo-img {
+                width: 138px;
+            }
+
+            .jgws-hero h1 {
+                font-size: 38px;
+            }
+
+            .jgws-contact-card {
+                width: 245px;
+                height: 300px;
+            }
+
+            .jgws-contact-icon {
+                width: 105px;
+                height: 105px;
+            }
+
+            .jgws-contact-icon i {
+                font-size: 48px;
+            }
+
+            .jgws-contact-orbit {
+                width: 290px;
+                height: 290px;
+            }
+
+            .jgws-floating-icon {
+                width: 39px;
+                height: 39px;
+                font-size: 16px;
+            }
+
+            .jgws-float-phone {
+                left: -4px;
+            }
+
+            .jgws-float-mail {
+                right: -4px;
+            }
+
+            .jgws-form-intro,
+            .jgws-form-card {
+                padding: 20px;
+            }
+
+        }
+
+
+        /* =========================================================
+           REDUCED MOTION
+        ========================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+
+                animation: none !important;
+
+                transition: none !important;
+
+            }
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .jgws-reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =============================================================
+     TOP LED
+============================================================== -->
+
+<div class="jgws-top-led"></div>
+
+
+<!-- =============================================================
+     HEADER
+============================================================== -->
+
+<header
+    class="jgws-header"
+    id="jgwsHeader">
+
+    <div class="container-fluid px-3 px-lg-4">
+
+        <div class="jgws-header-inner">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="index.html"
+                class="jgws-logo"
+                aria-label="JO-GEO Web Studio Home">
+
+                <img
+                    src="img/Glossy JG Web Studio Logo-2 .png"
+                    alt="JO-GEO Web Studio"
+                    class="jgws-logo-img">
+
+            </a>
+
+
+            <!-- DESKTOP SEARCH -->
+
+            <div class="jgws-search">
+
+                <div class="jgws-search-icon">
+
+                    <i class="bi bi-search"></i>
+
+                </div>
+
+                <input
+                    type="search"
+                    id="desktopSearch"
+                    placeholder="Search services, solutions, projects..."
+                    aria-label="Search">
+
+                <button
+                    type="button"
+                    id="desktopSearchBtn">
+
+                    Search
+
+                </button>
+
+            </div>
+
+
+            <!-- DESKTOP NAVIGATION -->
+
+            <nav
+                class="jgws-nav"
+                aria-label="Main navigation">
+
+
+                <a
+                    href="index.html"
+                    class="jgws-nav-link">
+
+                    Home
+
+                </a>
+
+
+                <!-- SERVICES -->
+
+                <div class="jgws-dropdown">
+
+                    <a
+                        href=""
+                        class="jgws-nav-link">
+
+                        Services
+
+                        <i
+                            class="bi bi-chevron-down jgws-chevron">
+                        </i>
+
+                    </a>
+
+
+                    <div class="jgws-dropdown-menu">
+
+                         <a href="website_development.html" class="jgws-dropdown-item">
+                            <i class="bi bi-code-slash"></i>
+                            <span>Website Development</span>
+                        </a>
+
+                        <a href="web_applications.html" class="jgws-dropdown-item">
+                            <i class="bi bi-window-stack"></i>
+                            <span>Web Applications</span>
+                        </a>
+
+                        
+                        
+
+                        <a href="digital-content.html" class="jgws-dropdown-item">
+                            <i class="bi bi-cloud"></i>
+                            <span>Social Media  &amp; Content Creation</span>
+                        </a>
+
+                        <a href="logo-brand-design.html" class="jgws-dropdown-item">
+                            <i class="bi bi-palette"></i>
+                            <span>Logo &amp; Brand Design</span>
+                        </a>
+
+                        <a href="photography.html" class="jgws-dropdown-item">
+                            <i class="bi bi-camera"></i>
+                            <span>Photography</span>
+                        </a>
+
+                        <a href="videography.html" class="jgws-dropdown-item">
+                            <i class="bi bi-camera-video"></i>
+                            <span>Videography</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="about.html"
+                    class="jgws-nav-link">
+
+                    About
+
+                </a>
+
+                <!-- PORTFOLIO -->
+                <a href="Portfolio.html" class="jgws-nav-link">
+                    Portfolio
+                </a>
+
+
+                
+
+
+                <!-- START -->
+
+                <a
+    href="start-project.html"
+    class="jgws-start">
+
+    Start a Project
+
+    <i class="bi bi-arrow-right"></i>
+
+</a>
+
+            </nav>
+
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button
+                type="button"
+                class="jgws-menu-btn"
+                id="jgwsMenuBtn"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+
+                <i
+                    class="bi bi-list"
+                    id="jgwsMenuIcon">
+                </i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =============================================================
+     MOBILE OVERLAY
+============================================================== -->
+
+<div
+    class="jgws-mobile-overlay"
+    id="jgwsMobileOverlay">
+</div>
+
+
+<!-- =============================================================
+     MOBILE SIDE MENU
+============================================================== -->
+
+<aside
+    class="jgws-mobile-menu"
+    id="jgwsMobileMenu"
+    aria-hidden="true">
+
+
+    <div class="jgws-mobile-top">
+
+        <a
+            href="index.html"
+            class="jgws-logo">
+
+            <img
+                src="img/Glossy JG Web Studio Logo-2 .png"
+                alt="JO-GEO Web Studio"
+                class="jgws-logo-img">
+
+        </a>
+
+
+        <button
+            type="button"
+            class="jgws-mobile-close"
+            id="jgwsMobileClose"
+            aria-label="Close navigation menu">
+
+            <i class="bi bi-x-lg"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- MOBILE SEARCH -->
+
+    <div class="jgws-mobile-search">
+
+        <i class="bi bi-search"></i>
+
+        <input
+            type="search"
+            id="mobileSearch"
+            placeholder="Search..."
+            aria-label="Search">
+
+    </div>
+
+
+    <!-- HOME -->
+
+    <a
+        href="index.html"
+        class="jgws-mobile-link">
+
+        <i class="bi bi-house"></i>
+
+        <span>
+            Home
+        </span>
+
+    </a>
+
+ <!-- ABOUT -->
+
+    <a
+        href="about.html"
+        class="jgws-mobile-link">
+
+        <i class="bi bi-info-circle"></i>
+
+        <span>
+            About
+        </span>
+
+    </a>
+
+    <!-- SERVICES -->
+
+    <div
+        class="jgws-mobile-services"
+        id="jgwsMobileServices">
+
+        <button
+            type="button"
+            class="jgws-mobile-services-title"
+            id="jgwsMobileServicesBtn"
+            aria-expanded="false">
+
+            <span>
+
+                <i class="bi bi-grid"></i>
+
+                Services
+
+            </span>
+
+            <i class="bi bi-chevron-down"></i>
+
+        </button>
+
+
+        <div class="jgws-mobile-service-list">
+
+            <a
+                href="website_development.html"
+                class="jgws-mobile-service-item">
+
+                <i class="bi bi-code-slash"></i>
+
+                Website Development
+
+            </a>
+
+
+            <a
+                href="web_applications.html"
+                class="jgws-mobile-service-item">
+
+                <i class="bi bi-window-stack"></i>
+
+                Web Applications
+
+            </a>
+
+
+            
+
+           
+
+
+            
+
+
+            
+
+
+            <a
+    href="digital-content.html"
+    class="jgws-mobile-service-item">
+
+    <i class="bi bi-share"></i>
+
+    Social Media Content Creation
+
+</a>
+
+
+            <a
+                href="photography.html"
+                class="jgws-mobile-service-item">
+
+                <i class="bi bi-camera"></i>
+
+                Photography
+
+            </a>
+
+
+            <a
+                href="videography.html"
+                class="jgws-mobile-service-item">
+
+                <i class="bi bi-camera-reels"></i>
+
+                Videography
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+<a
+    href="Portfolio.html"
+    class="jgws-mobile-link">
+
+    <i class="bi bi-briefcase"></i>
+
+    <span>
+        Portfolio
+    </span>
+
+</a>
+
+    
+   
+
+
+    <!-- START -->
+
+    <a
+    href="start-project.html"
+    class="jgws-mobile-start">
+
+    <i class="bi bi-rocket-takeoff"></i>
+
+    Start a Project
+
+</a>
+
+</aside>
+
+
+<!-- =============================================================
+     HERO
+============================================================== -->
+
+<section class="jgws-hero">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+
+            <!-- LEFT -->
+
+            <div class="col-lg-7">
+
+                <div class="jgws-hero-content">
+
+                    <div class="jgws-eyebrow">
+
+                        LET'S CONNECT
+
+                    </div>
+
+
+                    <h1>
+
+                        Let's talk about
+
+                        <span class="jgws-gradient-text">
+                            your project.
+                        </span>
+
+                    </h1>
+
+
+                    <p class="jgws-hero-copy">
+
+                        Have an idea, business, brand or digital
+                        project in mind? Tell us what you are
+                        planning and let's explore how JO-GEO
+                        Digital can turn the idea into a meaningful
+                        digital experience.
+
+                    </p>
+
+
+                    <div class="jgws-hero-actions">
+
+                        <a
+                            href="#contact-form"
+                            class="jgws-btn jgws-btn-primary">
+
+                            Discuss Your Project
+
+                            <i class="bi bi-arrow-down"></i>
+
+                        </a>
+
+
+                        <a
+                            href="https://wa.me/917736755820?text=Hello+JO-GEO+Web+Studio,+I+would+like+to+discuss+a+project.&utm_source=chatgpt.com"
+                            target="_blank"
+                            rel="noopener"
+                            class="jgws-btn jgws-btn-secondary">
+
+                            <i class="bi bi-whatsapp"></i>
+
+                            WhatsApp Us
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT CONTACT ICON -->
+
+            <div class="col-lg-5">
+
+                <div class="jgws-contact-visual">
+
+
+                    <div class="jgws-contact-glow"></div>
+
+
+                    <div class="jgws-contact-orbit"></div>
+
+
+                    <!-- FLOATING ICONS -->
+
+                    <div class="jgws-floating-icon jgws-float-phone">
+
+                        <i class="bi bi-telephone"></i>
+
+                    </div>
+
+
+                    <div class="jgws-floating-icon jgws-float-mail">
+
+                        <i class="bi bi-envelope"></i>
+
+                    </div>
+
+
+                    <div class="jgws-floating-icon jgws-float-whatsapp">
+
+                        <i class="bi bi-whatsapp"></i>
+
+                    </div>
+
+
+                    <!-- MAIN CONTACT CARD -->
+
+                    <div class="jgws-contact-card">
+
+                        <div class="jgws-contact-icon">
+
+                            <i class="bi bi-chat-dots"></i>
+
+                        </div>
+
+
+                        <h3>
+                            Start a Conversation
+                        </h3>
+
+
+                        <p>
+
+                            Tell us about your idea,
+                            requirement or project and
+                            let's start building.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =============================================================
+     CONTACT OPTIONS
+============================================================== -->
+
+<section class="jgws-section jgws-reveal">
+
+    <div class="container">
+
+        <div class="jgws-section-header">
+
+            <div class="jgws-label">
+                CONTACT JO-GEO
+            </div>
+
+            <h2>
+                Choose how you want to connect.
+            </h2>
+
+            <p>
+
+                Whether you prefer WhatsApp, email, phone or
+                a project enquiry, you can reach JO-GEO
+                Digital through the option that works best for you.
+
+            </p>
+
+        </div>
+
+
+        <div class="jgws-contact-grid">
+
+
+            <!-- WHATSAPP -->
+
+            <div class="jgws-info-card">
+
+                <div class="jgws-info-icon">
+
+                    <i class="bi bi-whatsapp"></i>
+
+                </div>
+
+                <h3>
+                    WhatsApp
+                </h3>
+
+                <p>
+                    The fastest way to discuss a project,
+                    requirement or quotation.
+                </p>
+
+                <a
+                    href="https://wa.me/917736755820"
+                    target="_blank"
+                    rel="noopener">
+
+                    Chat on WhatsApp
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="jgws-info-card">
+
+                <div class="jgws-info-icon">
+
+                    <i class="bi bi-telephone"></i>
+
+                </div>
+
+                <h3>
+                    Phone
+                </h3>
+
+                <p>
+                    Prefer a direct conversation? Give us
+                    a call to discuss your requirement.
+                </p>
+
+                <a
+                    href="tel:+917736755820">
+
+                    +91 77367 55820
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="jgws-info-card">
+
+                <div class="jgws-info-icon">
+
+                    <i class="bi bi-envelope"></i>
+
+                </div>
+
+                <h3>
+                    Email
+                </h3>
+
+                <p>
+                    Send us your project details,
+                    requirements or business enquiry.
+                </p>
+
+                <a
+                    href="mailto:contact@jogeowebstudio.com">
+
+                    Send an Email
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- LOCATION -->
+
+            <div class="jgws-info-card">
+
+                <div class="jgws-info-icon">
+
+                    <i class="bi bi-geo-alt"></i>
+
+                </div>
+
+                <h3>
+                    Kerala, India
+                </h3>
+
+                <p>
+                    JO-GEO Web Studio operates from Kerala,
+                    India and works with digital projects.
+                </p>
+
+                <a href="#contact-form">
+
+                    Send an Enquiry
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =============================================================
+     CONTACT FORM
+============================================================== -->
+
+<section
+    class="jgws-section jgws-reveal"
+    id="contact-form">
+
+    <div class="container">
+
+        <div class="jgws-form-wrap">
+
+
+            <!-- INTRO -->
+
+            <div class="jgws-form-intro">
+
+                <div class="jgws-label">
+                    PROJECT ENQUIRY
+                </div>
+
+
+                <h3>
+                    Have an idea?
+                    Let's build it.
+                </h3>
+
+
+                <p>
+
+                    Share a few details about your project.
+                    You don't need to have everything figured
+                    out. Start with the idea and we can continue
+                    from there.
+
+                </p>
+
+
+                <div class="jgws-check">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    <span>
+                        Website and web application projects
+                    </span>
+
+                </div>
+
+
+                <div class="jgws-check">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    <span>
+                        E-commerce and digital platforms
+                    </span>
+
+                </div>
+
+
+                <div class="jgws-check">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    <span>
+                        Branding and creative design
+                    </span>
+
+                </div>
+
+
+                <div class="jgws-check">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    <span>
+                        Photography and videography
+                    </span>
+
+                </div>
+
+
+                <div class="jgws-check">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    <span>
+                        Hosting and maintenance
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <div class="jgws-form-card">
+
+                <h3>
+                    Tell us about your project
+                </h3>
+
+
+                <form id="jgwsContactForm">
+
+
+                    <div class="row g-3">
+
+
+                        <div class="col-md-6">
+
+                            <div class="jgws-form-group">
+
+                                <label for="jgwsName">
+                                    Your Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="jgwsName"
+                                    class="jgws-form-control"
+                                    placeholder="Enter your name"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="jgws-form-group">
+
+                                <label for="jgwsPhone">
+                                    Phone / WhatsApp
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="jgwsPhone"
+                                    class="jgws-form-control"
+                                    placeholder="Your phone number"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-12">
+
+                            <div class="jgws-form-group">
+
+                                <label for="jgwsEmail">
+                                    Email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="jgwsEmail"
+                                    class="jgws-form-control"
+                                    placeholder="you@example.com">
+
+                            </div>
+
+                        </div>
+
+
+                       <div class="col-12">
+    <div class="jgws-form-group" style="background: #1e1b4b; padding: 20px; border-radius: 12px; border: 1px solid #312e81;">
+        <label for="jgwsService" style="color: #c7d2fe; font-weight: 600; margin-bottom: 10px; display: block; font-size: 1.05rem;">
+            <i class="bi bi-stars" style="color: #818cf8; margin-right: 6px;"></i> What creative or digital goal are we tackling?
+        </label>
+        <select
+            id="jgwsService"
+            class="jgws-form-control"
+            style="width: 100%; padding: 12px 16px; background: #0f172a; color: #f8fafc; border: 1px solid #475569; border-radius: 8px; font-size: 1rem; outline: none; transition: all 0.3s ease;">
+            
+            <option value="" style="color: #94a3b8;">
+                -- Choose your project type --
+            </option>
+
+            <option value="logo-design">
+                Logo & Brand Design
+            </option>
+
+            <option value="photography">
+                Professional Photography
+            </option>
+
+            <option value="videography">
+                Videography & Motion Production
+            </option>
+
+            <option value="ui-ux">
+                UI/UX Product Design & Prototyping
+            </option>
+
+            <option value="fullstack">
+                Full-Stack Custom Web App
+            </option>
+
+            <option value="mobile-app">
+                Mobile App Development (iOS/Android)
+            </option>
+
+            <option value="social-growth">
+                Social Media Growth & Content Suite
+            </option>
+
+            <option value="ai-integration">
+                AI Automation & Chatbot Integration
+            </option>
+
+            <option value="cloud-devops">
+                Cloud Infrastructure & DevOps Setup
+            </option>
+
+            <option value="consulting">
+                Strategic Tech & Creative Consulting
+            </option>
+
+        </select>
+    </div>
+</div>
+
+                        <div class="col-12">
+
+                            <div class="jgws-form-group">
+
+                                <label for="jgwsMessage">
+                                    Project Details
+                                </label>
+
+                                <textarea
+                                    id="jgwsMessage"
+                                    class="jgws-form-control"
+                                    placeholder="Tell us about your idea, business, requirements or project..."
+                                    required>
+                                </textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-12">
+
+                            <button
+                                type="submit"
+                                class="jgws-submit">
+
+                                <i class="bi bi-whatsapp"></i>
+
+                                Send Project Enquiry on WhatsApp
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =============================================================
+     FINAL CTA
+============================================================== -->
+
+<section class="jgws-section jgws-reveal">
+
+    <div class="container">
+
+        <div class="jgws-final-cta">
+
+            <div class="jgws-label">
+                READY WHEN YOU ARE
+            </div>
+
+
+            <h2>
+                Your next digital idea
+                can start here.
+            </h2>
+
+
+            <p>
+
+                From a simple website to a complete digital
+                platform, creative project or business brand,
+                start the conversation with JO-GEO Web Studio.
+
+            </p>
+
+
+            <a
+                href="start-project.html"
+                target="_blank"
+                rel="noopener"
+                class="jgws-btn jgws-btn-primary">
+
+                Start a Project
+
+                <i class="bi bi-arrow-up-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =============================================================
+     FOOTER
+============================================================== -->
+
+<footer class="jgws-footer">
+
+    <div class="container">
+
+        <div class="jgws-footer-grid">
+
+
+            <!-- BRAND -->
+
+            <div class="jgws-footer-brand">
+
+                <a
+                    href="index.html"
+                    class="jgws-footer-logo">
+
+                    <img
+                        src="img/Glossy JG Web Studio Logo-2 .png"
+                        alt="JO-GEO Web Studio">
+
+                </a>
+
+
+                <p>
+
+                    A digital destination where technology,
+                    creativity and ideas come together.
+
+                </p>
+
+            </div>
+
+
+            <!-- EXPLORE -->
+
+            <div>
+
+                <h4>
+                    Explore
+                </h4>
+
+
+                <a href="index.html">
+                    Home
+                </a>
+
+
+               
+
+                <a href="about.html">
+                    About
+                </a>
+
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+
+            <!-- SERVICES -->
+
+            <div>
+
+                <h4>
+                    Services
+                </h4>
+
+
+                <a href="website_development.html">
+                    Website Development
+                </a>
+
+
+                <a href="web_applications.html">
+                    Web Applications
+                </a>
+
+
+               
+
+                <a href="logo-brand-design.html">
+                    Brand Design
+                </a>
+
+            </div>
+
+
+            <!-- CREATIVE -->
+
+            <div>
+
+                <h4>
+                    Creative
+                </h4>
+
+
+                <a href="photography.html">
+                    Photography
+                </a>
+
+
+                <a href="videography.html">
+                    Videography
+                </a>
+
+
+                
+
+                <a href="digital-content.html">
+                    Digital Content
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER BOTTOM -->
+
+        <div class="jgws-footer-bottom">
+
+            <span>
+
+                ©
+                <span id="jgwsYear"></span>
+
+                JO-GEO Web Studio.
+                All rights reserved.
+
+            </span>
+
+
+            <span>
+
+                A JO-GEO VENTURES INITIATIVE
+
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =============================================================
+     FLOATING WHATSAPP
+============================================================== -->
+
+<a
+    href="https://wa.me/917736755820?text=Hello%20Pixel%20Nest%20Digital%2C%20I%20would%20like%20to%20discuss%20a%20project."
+    class="jgws-whatsapp"
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat on WhatsApp">
+
+    <i class="bi bi-whatsapp"></i>
+
+</a>
+
+
+<!-- =============================================================
+     JAVASCRIPT
+============================================================== -->
+
+<script>
+
+
+    /* =========================================================
+       YEAR
+    ========================================================== */
+
+    document.getElementById("jgwsYear").textContent =
+        new Date().getFullYear();
+
+
+
+    /* =========================================================
+       HEADER SCROLL EFFECT
+    ========================================================== */
+
+    const jgwsHeader =
+        document.getElementById("jgwsHeader");
+
+
+    window.addEventListener(
+        "scroll",
+        function () {
+
+            if (
+                window.scrollY > 25
+            ) {
+
+                jgwsHeader.classList.add(
+                    "scrolled"
+                );
+
+            }
+
+            else {
+
+                jgwsHeader.classList.remove(
+                    "scrolled"
+                );
+
+            }
+
+        },
+        { passive: true }
+    );
+
+
+
+    /* =========================================================
+       MOBILE MENU
+    ========================================================== */
+
+    const jgwsMenuBtn =
+        document.getElementById(
+            "jgwsMenuBtn"
+        );
+
+
+    const jgwsMobileMenu =
+        document.getElementById(
+            "jgwsMobileMenu"
+        );
+
+
+    const jgwsMobileOverlay =
+        document.getElementById(
+            "jgwsMobileOverlay"
+        );
+
+
+    const jgwsMobileClose =
+        document.getElementById(
+            "jgwsMobileClose"
+        );
+
+
+    const jgwsMenuIcon =
+        document.getElementById(
+            "jgwsMenuIcon"
+        );
+
+
+    function openMobileMenu() {
+
+        jgwsMobileMenu.classList.add(
+            "active"
+        );
+
+        jgwsMobileOverlay.classList.add(
+            "active"
+        );
+
+        document.body.style.overflow =
+            "hidden";
+
+        jgwsMenuBtn.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+        jgwsMobileMenu.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+        jgwsMenuIcon.className =
+            "bi bi-x-lg";
+
+    }
+
+
+    function closeMobileMenu() {
+
+        jgwsMobileMenu.classList.remove(
+            "active"
+        );
+
+        jgwsMobileOverlay.classList.remove(
+            "active"
+        );
+
+        document.body.style.overflow =
+            "";
+
+        jgwsMenuBtn.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        jgwsMobileMenu.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        jgwsMenuIcon.className =
+            "bi bi-list";
+
+    }
+
+
+    jgwsMenuBtn.addEventListener(
+        "click",
+        function () {
+
+            if (
+                jgwsMobileMenu.classList.contains(
+                    "active"
+                )
+            ) {
+
+                closeMobileMenu();
+
+            }
+
+            else {
+
+                openMobileMenu();
+
+            }
+
+        }
+    );
+
+
+    jgwsMobileClose.addEventListener(
+        "click",
+        closeMobileMenu
+    );
+
+
+    jgwsMobileOverlay.addEventListener(
+        "click",
+        closeMobileMenu
+    );
+
+
+    document.querySelectorAll(
+        ".jgws-mobile-link, .jgws-mobile-service-item, .jgws-mobile-start"
+    ).forEach(
+        link => {
+
+            link.addEventListener(
+                "click",
+                closeMobileMenu
+            );
+
+        }
+    );
+
+
+
+    /* =========================================================
+       MOBILE SERVICES
+    ========================================================== */
+
+    const mobileServices =
+        document.getElementById(
+            "jgwsMobileServices"
+        );
+
+
+    const mobileServicesBtn =
+        document.getElementById(
+            "jgwsMobileServicesBtn"
+        );
+
+
+    mobileServicesBtn.addEventListener(
+        "click",
+        function () {
+
+            const isOpen =
+                mobileServices.classList.contains(
+                    "open"
+                );
+
+
+            mobileServices.classList.toggle(
+                "open"
+            );
+
+
+            mobileServicesBtn.setAttribute(
+                "aria-expanded",
+                String(!isOpen)
+            );
+
+        }
+    );
+
+
+
+    /* =========================================================
+       SEARCH
+    ========================================================== */
+
+    function performSearch(
+        inputElement
+    ) {
+
+        if (!inputElement) {
+            return;
+        }
+
+
+        const query =
+            inputElement.value
+                .trim()
+                .toLowerCase();
+
+
+        if (!query) {
+
+            inputElement.focus();
+
+            return;
+
+        }
+
+
+        if (
+            query.includes("website") ||
+            query.includes("web development")
+        ) {
+
+            window.location.href =
+                "services.html#website-development";
+
+            return;
+
+        }
+
+
+        if (
+            query.includes("application") ||
+            query.includes("web app")
+        ) {
+
+            window.location.href =
+                "services.html#web-applications";
+
+            return;
+
+        }
+
+
+        if (
+            query.includes("ai") ||
+            query.includes("machine learning")
+        ) {
+
+            window.location.href =
+                "services.html#ai";
+
+            return;
+
+        }
+
+
+        if (
+            query.includes("robot") ||
+            query.includes("automation")
+        ) {
+
+            window.location.href =
+                "services.html#robotics";
+
+            return;
+
+        }
+
+
+        if (
+            query.includes("ecommerce") ||
+            query.includes("e-commerce") ||
+            query.includes("online store")
+        ) {
+
+            window.location.href =
+                "services.html#ecommerce";
+
+            return;
+
+        }
+
+
+        if (
+            query.includes("database") ||
+            query.includes("software")
+        ) {
+
+            window.location.href =
+                "services.html#database";
+
+            return;
+
+        }
+
+
+        if (
+            query.includes("hosting") ||
+            query.includes("maintenance")
+        ) {
+
+            window.location.href =
+                "services.html#hosting";
+
+            return;
+
+        }
+
+
+        if (
+            query.includes("logo") ||
+            query.includes("brand") ||
+            query.includes("branding")
+        ) {
+
+            window.location.href =
+                "services.html#branding";
+
+            return;
+
+        }
+
+
+        if (
+            query.includes("photo") ||
+            query.includes("photography")
+        ) {
+
+            window.location.href =
+                "services.html#photography";
+
+            return;
+
+        }
+
+
+        if (
+            query.includes("video") ||
+            query.includes("videography")
+        ) {
+
+            window.location.href =
+                "services.html#videography";
+
+            return;
+
+        }
+
+
+        if (
+            query.includes("contact") ||
+            query.includes("email") ||
+            query.includes("message")
+        ) {
+
+            window.location.href =
+                "contact.html";
+
+            return;
+
+        }
+
+
+        if (
+            query.includes("about") ||
+            query.includes("company") ||
+            query.includes("jo-geo")
+        ) {
+
+            window.location.href =
+                "about.html";
+
+            return;
+
+        }
+
+
+        if (
+            query.includes("project") ||
+            query.includes("quote") ||
+            query.includes("start")
+        ) {
+
+            window.location.href =
+                "start-project.html";
+
+            return;
+
+        }
+
+
+        window.location.href =
+            "services.html";
+
+    }
+
+
+    const desktopSearch =
+        document.getElementById(
+            "desktopSearch"
+        );
+
+
+    const desktopSearchBtn =
+        document.getElementById(
+            "desktopSearchBtn"
+        );
+
+
+    const mobileSearch =
+        document.getElementById(
+            "mobileSearch"
+        );
+
+
+    desktopSearchBtn.addEventListener(
+        "click",
+        function () {
+
+            performSearch(
+                desktopSearch
+            );
+
+        }
+    );
+
+
+    desktopSearch.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Enter"
+            ) {
+
+                event.preventDefault();
+
+                performSearch(
+                    desktopSearch
+                );
+
+            }
+
+        }
+    );
+
+
+    mobileSearch.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Enter"
+            ) {
+
+                event.preventDefault();
+
+                performSearch(
+                    mobileSearch
+                );
+
+            }
+
+        }
+    );
+
+
+
+    /* =========================================================
+       CONTACT FORM → WHATSAPP
+    ========================================================== */
+
+    const contactForm =
+        document.getElementById(
+            "jgwsContactForm"
+        );
+
+
+    contactForm.addEventListener(
+        "submit",
+        function (event) {
+
+            event.preventDefault();
+
+
+            const name =
+                document.getElementById(
+                    "jgwsName"
+                ).value.trim();
+
+
+            const phone =
+                document.getElementById(
+                    "jgwsPhone"
+                ).value.trim();
+
+
+            const email =
+                document.getElementById(
+                    "jgwsEmail"
+                ).value.trim();
+
+
+            const service =
+                document.getElementById(
+                    "jgwsService"
+                ).value.trim();
+
+
+            const message =
+                document.getElementById(
+                    "jgwsMessage"
+                ).value.trim();
+
+
+            const whatsappMessage =
+
+                `Hello JO-GEO Web Studio,
+
+I would like to discuss a project.
+
+Name: ${name}
+Phone / WhatsApp: ${phone}
+Email: ${email || "Not provided"}
+Service: ${service || "Not specified"}
+
+Project Details:
+${message}
+
+Thank you.`;
+
+
+            const whatsappURL =
+                "https://wa.me/917736755820?text=" +
+                encodeURIComponent(
+                    whatsappMessage
+                );
+
+
+            window.open(
+                whatsappURL,
+                "_blank"
+            );
+
+        }
+    );
+
+
+
+    /* =========================================================
+       SCROLL REVEAL
+    ========================================================== */
+
+    const revealItems =
+        document.querySelectorAll(
+            ".jgws-reveal"
+        );
+
+
+    const revealObserver =
+        new IntersectionObserver(
+
+            function (entries) {
+
+                entries.forEach(
+                    function (entry) {
+
+                        if (
+                            entry.isIntersecting
+                        ) {
+
+                            entry.target.classList.add(
+                                "show"
+                            );
+
+                            revealObserver.unobserve(
+                                entry.target
+                            );
+
+                        }
+
+                    }
+                );
+
+            },
+
+            {
+                threshold: .12
+            }
+
+        );
+
+
+    revealItems.forEach(
+        function (item) {
+
+            revealObserver.observe(
+                item
+            );
+
+        }
+    );
+
+
+
+    /* =========================================================
+       ESCAPE KEY
+    ========================================================== */
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape"
+            ) {
+
+                closeMobileMenu();
+
+            }
+
+        }
+    );
+
+
+
+    /* =========================================================
+       RESET MOBILE MENU ON DESKTOP
+    ========================================================== */
+
+    window.addEventListener(
+        "resize",
+        function () {
+
+            if (
+                window.innerWidth > 820
+            ) {
+
+                closeMobileMenu();
+
+            }
+
+        }
+    );
+
+</script>
+
+
+<!-- =============================================================
+     BOOTSTRAP JS
+============================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>

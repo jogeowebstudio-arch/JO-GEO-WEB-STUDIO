@@ -1,0 +1,7607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="JO-GEO Web Studio Videography — cinematic films, brand stories, events, promotional videos and social media content."
+    >
+
+    <title>Videography | JO-GEO Web Studio</title>
+
+
+    <!-- =========================================================
+         GOOGLE FONT
+    ========================================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =========================================================
+         BOOTSTRAP
+    ========================================================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- =========================================================
+         BOOTSTRAP ICONS
+    ========================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ====================================================== */
+
+        :root {
+
+            --pnd-bg: #07111f;
+            --pnd-bg-2: #0b172a;
+            --pnd-bg-3: #111c35;
+
+            --pnd-blue: #2563eb;
+            --pnd-cyan: #06b6d4;
+            --pnd-violet: #7c3aed;
+
+            --pnd-white: #ffffff;
+            --pnd-text: #cbd5e1;
+            --pnd-muted: #94a3b8;
+
+            --pnd-border: rgba(255,255,255,.09);
+
+            --header-height: 78px;
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family: "DM Sans", sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 15% 15%,
+                    rgba(37,99,235,.10),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 40%,
+                    rgba(6,182,212,.08),
+                    transparent 30%
+                ),
+                var(--pnd-bg);
+
+            color: var(--pnd-white);
+
+            overflow-x: hidden;
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        ::selection {
+
+            background:
+                rgba(37,99,235,.65);
+
+            color: #fff;
+        }
+
+
+
+        /* =====================================================
+           TOP LED
+        ====================================================== */
+
+        .pnd-top-led {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 3px;
+
+            z-index: 3000;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #2563eb,
+                    #06b6d4,
+                    #7c3aed,
+                    #2563eb
+                );
+
+            background-size: 300% 100%;
+
+            animation:
+                ledMove 5s linear infinite;
+
+            box-shadow:
+                0 0 12px rgba(37,99,235,.9),
+                0 0 28px rgba(6,182,212,.45);
+        }
+
+
+        @keyframes ledMove {
+
+            0% {
+                background-position: 0% 50%;
+            }
+
+            100% {
+                background-position: 300% 50%;
+            }
+
+        }
+
+
+
+        /* =====================================================
+           HEADER
+        ====================================================== */
+
+        .pnd-header {
+
+            position: fixed;
+
+            top: 3px;
+            left: 0;
+
+            width: 100%;
+
+            height: var(--header-height);
+
+            z-index: 2500;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(7,17,31,.97),
+                    rgba(11,23,42,.91)
+                );
+
+            border-bottom:
+                1px solid rgba(255,255,255,.08);
+
+            backdrop-filter:
+                blur(20px);
+
+            -webkit-backdrop-filter:
+                blur(20px);
+
+            transition:
+                background .3s ease,
+                box-shadow .3s ease,
+                height .3s ease;
+        }
+
+
+        .pnd-header.scrolled {
+
+            background:
+                rgba(5,12,23,.97);
+
+            box-shadow:
+                0 12px 35px rgba(0,0,0,.30);
+        }
+
+
+        .pnd-header-inner {
+
+            max-width: 1440px;
+
+            height: 100%;
+
+            margin: auto;
+
+            padding:
+                0 55px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 25px;
+        }
+
+
+
+        /* =====================================================
+           LOGO
+        ====================================================== */
+
+        .pnd-logo-img {
+
+            width: auto;
+
+            height: 52px;
+
+            max-width: 220px;
+
+            object-fit: contain;
+
+            transition:
+                transform .35s ease,
+                filter .35s ease;
+        }
+
+
+        .pnd-logo-img:hover {
+
+            transform:
+                scale(1.04);
+
+            filter:
+                drop-shadow(
+                    0 0 12px
+                    rgba(37,99,235,.35)
+                );
+        }
+
+
+
+        /* =====================================================
+           DESKTOP SEARCH
+        ====================================================== */
+
+        .pnd-search {
+
+            position: relative;
+
+            flex: 1;
+
+            max-width: 400px;
+
+            height: 46px;
+        }
+
+
+        .pnd-search input {
+
+            width: 100%;
+            height: 100%;
+
+            border-radius: 14px;
+
+            border:
+                1px solid rgba(255,255,255,.09);
+
+            background:
+                rgba(255,255,255,.045);
+
+            color: #fff;
+
+            padding:
+                0 48px 0 18px;
+
+            outline: none;
+
+            transition: .3s ease;
+        }
+
+
+        .pnd-search input::placeholder {
+            color: #64748b;
+        }
+
+
+        .pnd-search input:focus {
+
+            border-color:
+                rgba(37,99,235,.65);
+
+            background:
+                rgba(255,255,255,.065);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(37,99,235,.10);
+        }
+
+
+        .pnd-search i {
+
+            position: absolute;
+
+            right: 17px;
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color: #64748b;
+
+            pointer-events: none;
+        }
+
+
+
+        /* =====================================================
+           DESKTOP NAV
+        ====================================================== */
+
+        .pnd-nav {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+        }
+
+
+        .pnd-nav a {
+
+            position: relative;
+
+            color: #cbd5e1;
+
+            padding:
+                11px 13px;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            border-radius: 10px;
+
+            transition:
+                color .3s ease,
+                background .3s ease;
+        }
+
+
+        .pnd-nav a::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+            bottom: 4px;
+
+            width: 0;
+            height: 2px;
+
+            transform:
+                translateX(-50%);
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--pnd-blue),
+                    var(--pnd-cyan)
+                );
+
+            transition:
+                width .3s ease;
+        }
+
+
+        .pnd-nav a:hover,
+        .pnd-nav a.active {
+
+            color: #fff;
+
+            background:
+                rgba(37,99,235,.08);
+        }
+
+
+        .pnd-nav a:hover::after,
+        .pnd-nav a.active::after {
+
+            width: 24px;
+        }
+
+
+
+        /* =====================================================
+           HEADER CTA
+        ====================================================== */
+
+        .pnd-start {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            min-height: 45px;
+
+            padding:
+                0 18px;
+
+            border-radius: 12px;
+
+            color: #fff;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #06b6d4
+                );
+
+            box-shadow:
+                0 10px 25px
+                rgba(37,99,235,.22);
+
+            transition:
+                transform .3s ease,
+                box-shadow .3s ease;
+        }
+
+
+        .pnd-start:hover {
+
+            color: #fff;
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(37,99,235,.34);
+        }
+
+
+
+        /* =====================================================
+           MOBILE MENU BUTTON
+        ====================================================== */
+
+        .pnd-mobile-toggle {
+
+            width: 46px;
+            height: 46px;
+
+            border:
+                1px solid rgba(255,255,255,.10);
+
+            border-radius: 13px;
+
+            background:
+                rgba(255,255,255,.05);
+
+            color: #fff;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+
+            cursor: pointer;
+
+            transition: .3s ease;
+        }
+
+
+        .pnd-mobile-toggle:hover {
+
+            background:
+                rgba(37,99,235,.16);
+
+            border-color:
+                rgba(37,99,235,.4);
+        }
+
+
+
+        /* =====================================================
+           MOBILE MENU OVERLAY
+        ====================================================== */
+
+        .pnd-mobile-overlay {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 2600;
+
+            background:
+                rgba(0,0,0,.60);
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition:
+                opacity .35s ease,
+                visibility .35s ease;
+        }
+
+
+        .pnd-mobile-overlay.active {
+
+            opacity: 1;
+
+            visibility: visible;
+        }
+
+
+
+        /* =====================================================
+           MOBILE MENU
+        ====================================================== */
+
+        .pnd-mobile-menu {
+
+            position: fixed;
+
+            top: 0;
+            right: 0;
+
+            z-index: 2700;
+
+            width:
+                min(390px, 91vw);
+
+            height: 100vh;
+
+            padding:
+                25px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #081426,
+                    #07111f
+                );
+
+            border-left:
+                1px solid rgba(255,255,255,.09);
+
+            box-shadow:
+                -20px 0 60px
+                rgba(0,0,0,.45);
+
+            transform:
+                translateX(105%);
+
+            transition:
+                transform .4s
+                cubic-bezier(.22,.61,.36,1);
+
+            overflow-y: auto;
+        }
+
+
+        .pnd-mobile-menu.active {
+
+            transform:
+                translateX(0);
+        }
+
+
+        .pnd-mobile-top {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 25px;
+        }
+
+
+        .pnd-mobile-logo {
+
+            height: 43px;
+
+            width: auto;
+        }
+
+
+        .pnd-mobile-close {
+
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            border:
+                1px solid rgba(255,255,255,.09);
+
+            background:
+                rgba(255,255,255,.045);
+
+            color: #fff;
+
+            font-size: 22px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            cursor: pointer;
+        }
+
+
+
+        /* =====================================================
+           MOBILE SEARCH
+        ====================================================== */
+
+        .pnd-mobile-search {
+
+            position: relative;
+
+            margin-bottom: 25px;
+        }
+
+
+        .pnd-mobile-search input {
+
+            width: 100%;
+
+            height: 48px;
+
+            border-radius: 13px;
+
+            border:
+                1px solid rgba(255,255,255,.09);
+
+            background:
+                rgba(255,255,255,.045);
+
+            color: #fff;
+
+            outline: none;
+
+            padding-left: 17px;
+
+            padding-right: 45px;
+        }
+
+
+        .pnd-mobile-search i {
+
+            position: absolute;
+
+            right: 16px;
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color: #64748b;
+        }
+
+
+
+        /* =====================================================
+           MOBILE LINKS
+        ====================================================== */
+
+        .pnd-mobile-links {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+
+        .pnd-mobile-link {
+
+            min-height: 52px;
+
+            padding:
+                0 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border-radius: 13px;
+
+            color: #cbd5e1;
+
+            border:
+                1px solid transparent;
+
+            transition: .3s ease;
+        }
+
+
+        .pnd-mobile-link span {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .pnd-mobile-link span i {
+
+            width: 22px;
+
+            color: #60a5fa;
+
+            font-size: 17px;
+        }
+
+
+        .pnd-mobile-link:hover,
+        .pnd-mobile-link.active {
+
+            color: #fff;
+
+            background:
+                rgba(37,99,235,.10);
+
+            border-color:
+                rgba(37,99,235,.15);
+
+            transform:
+                translateX(3px);
+        }
+
+
+        .pnd-mobile-cta {
+
+            margin-top: 20px;
+
+            width: 100%;
+
+            min-height: 52px;
+
+            border-radius: 13px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            color: #fff;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #06b6d4
+                );
+        }
+
+
+
+        /* ============================================================
+           DESKTOP SERVICES DROPDOWN
+        ============================================================ */
+
+        .pnd-dropdown {
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+        }
+
+
+        .pnd-dropdown > .pnd-nav-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            white-space: nowrap;
+
+            position: relative;
+        }
+
+
+        .pnd-chevron {
+
+            font-size: 11px;
+
+            line-height: 1;
+
+            transition:
+                transform .3s ease,
+                color .3s ease;
+        }
+
+
+        .pnd-dropdown:hover .pnd-chevron {
+
+            transform:
+                rotate(180deg);
+
+            color: #60a5fa;
+        }
+
+
+
+        /* ============================================================
+           SERVICES DROPDOWN HOVER BRIDGE
+        ============================================================ */
+
+        .pnd-dropdown::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: transparent;
+        }
+
+        /* ============================================================
+           DESKTOP DROPDOWN PANEL
+        ============================================================ */
+
+        .pnd-dropdown-menu {
+
+            position: absolute;
+
+            top:
+                calc(100% + 6px);
+
+            left: 50%;
+
+            /* FIX: keep the desktop dropdown wide enough so text
+               never collapses into one-character vertical columns. */
+            width: 340px !important;
+            min-width: 340px !important;
+            max-width: min(340px, calc(100vw - 32px));
+
+            padding: 10px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 5px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(11,23,42,.98),
+                    rgba(7,17,31,.98)
+                );
+
+            border:
+                1px solid rgba(255,255,255,.10);
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 25px 60px rgba(0,0,0,.45),
+                0 0 35px rgba(37,99,235,.08);
+
+            backdrop-filter:
+                blur(22px);
+
+            -webkit-backdrop-filter:
+                blur(22px);
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            pointer-events: none;
+
+            transform:
+                translateX(-50%)
+                translateY(12px);
+
+            transition:
+                opacity .25s ease,
+                visibility .25s ease,
+                transform .25s ease;
+
+            z-index: 3000;
+        }
+
+
+        .pnd-dropdown-menu::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+
+            left: 24px;
+            right: 24px;
+
+            height: 1px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(37,99,235,.8),
+                    rgba(6,182,212,.8),
+                    transparent
+                );
+
+            opacity: .8;
+        }
+
+
+        .pnd-dropdown-menu::after {
+
+            content: "";
+
+            position: absolute;
+
+            top: -7px;
+
+            left: 50%;
+
+            width: 14px;
+            height: 14px;
+
+            background:
+                #0b172a;
+
+            border-left:
+                1px solid rgba(255,255,255,.10);
+
+            border-top:
+                1px solid rgba(255,255,255,.10);
+
+            transform:
+                translateX(-50%)
+                rotate(45deg);
+        }
+
+
+        .pnd-dropdown:hover .pnd-dropdown-menu,
+        .pnd-dropdown:focus-within .pnd-dropdown-menu {
+
+            opacity: 1;
+
+            visibility: visible;
+
+            pointer-events: auto;
+
+            transform:
+                translateX(-50%)
+                translateY(0);
+        }
+
+
+
+
+        .pnd-dropdown.open .pnd-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform:
+                translateX(-50%)
+                translateY(0);
+        }
+
+        .pnd-dropdown.open .pnd-chevron {
+            transform: rotate(180deg);
+            color: #60a5fa;
+        }
+
+        /* ============================================================
+           DROPDOWN ITEMS
+        ============================================================ */
+
+        .pnd-dropdown-item {
+
+            position: relative;
+
+            width: 100%;
+
+            display: flex;
+
+            align-items: center;
+
+            flex-wrap: nowrap !important;
+
+            gap: 12px;
+
+            padding:
+                11px 12px;
+
+            border-radius: 12px;
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 500;
+
+            line-height: 1.3;
+
+            background: transparent;
+
+            transition:
+                background .25s ease,
+                color .25s ease,
+                transform .25s ease;
+        }
+
+
+        .pnd-dropdown-menu .pnd-dropdown-item::after {
+
+            display: none !important;
+        }
+
+
+        .pnd-dropdown-item > i {
+
+            width: 34px;
+            height: 34px;
+
+            flex: 0 0 34px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 10px;
+
+            color: #60a5fa;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(37,99,235,.16),
+                    rgba(6,182,212,.10)
+                );
+
+            border:
+                1px solid rgba(96,165,250,.12);
+
+            font-size: 15px;
+
+            transition:
+                background .25s ease,
+                color .25s ease,
+                transform .25s ease;
+        }
+
+
+        .pnd-dropdown-item span {
+
+            flex: 1 1 auto !important;
+
+            min-width: 0 !important;
+
+            display: block;
+
+            color: inherit;
+
+            /* FIX: force normal horizontal text flow. */
+            writing-mode: horizontal-tb !important;
+            text-orientation: mixed !important;
+            white-space: nowrap !important;
+            word-break: normal !important;
+            overflow-wrap: normal !important;
+            letter-spacing: normal;
+        }
+
+
+        .pnd-dropdown-item:hover {
+
+            color: #ffffff;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(37,99,235,.14),
+                    rgba(6,182,212,.07)
+                );
+
+            transform:
+                translateX(3px);
+        }
+
+
+        .pnd-dropdown-item:hover > i {
+
+            color: #ffffff;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #06b6d4
+                );
+
+            transform:
+                scale(1.05);
+        }
+
+
+
+        /* ============================================================
+           MOBILE SERVICES CONTAINER
+        ============================================================ */
+
+        .pnd-mobile-services {
+
+            width: 100%;
+
+            margin:
+                4px 0;
+
+            border-radius: 14px;
+
+            overflow: hidden;
+
+            background:
+                rgba(255,255,255,.025);
+
+            border:
+                1px solid rgba(255,255,255,.07);
+
+            transition:
+                border-color .25s ease,
+                background .25s ease;
+        }
+
+
+        .pnd-mobile-services:hover {
+
+            border-color:
+                rgba(96,165,250,.20);
+
+            background:
+                rgba(37,99,235,.035);
+        }
+
+
+
+        /* ============================================================
+           MOBILE SERVICES BUTTON
+        ============================================================ */
+
+        .pnd-mobile-services > button {
+
+            width: 100%;
+
+            min-height: 54px;
+
+            padding:
+                0 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 12px;
+
+            border: 0;
+
+            border-radius: 13px;
+
+            outline: none;
+
+            background: transparent;
+
+            color: #cbd5e1;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            text-align: left;
+
+            cursor: pointer;
+
+            transition:
+                background .25s ease,
+                color .25s ease;
+        }
+
+
+        .pnd-mobile-services > button > span {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 4px;
+
+            min-width: 0;
+        }
+
+
+        .pnd-mobile-services > button > span > i {
+
+            width: 24px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #60a5fa;
+
+            font-size: 16px;
+
+            margin-right: 5px !important;
+
+            transition:
+                color .25s ease,
+                transform .25s ease;
+        }
+
+
+        .pnd-mobile-services > button > i {
+
+            flex: 0 0 auto;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            transition:
+                transform .3s ease,
+                color .3s ease;
+        }
+
+
+        .pnd-mobile-services > button:hover {
+
+            color: #ffffff;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(37,99,235,.12),
+                    rgba(6,182,212,.05)
+                );
+        }
+
+
+        .pnd-mobile-services > button:hover > span > i {
+
+            color: #38bdf8;
+
+            transform:
+                scale(1.08);
+        }
+
+
+
+        /* ============================================================
+           MOBILE SERVICES LIST
+           
+           IMPORTANT:
+           HIDDEN BY DEFAULT.
+           
+           It will ONLY appear when JavaScript adds
+           the "active" class after clicking Services.
+        ============================================================ */
+
+        .pnd-mobile-service-list {
+
+            width: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 5px;
+
+            padding:
+                0 8px;
+
+            background:
+                rgba(0,0,0,.12);
+
+            border-top:
+                1px solid rgba(255,255,255,.05);
+
+            /* HIDDEN DEFAULT */
+
+            max-height: 0;
+
+            overflow: hidden;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition:
+                max-height .35s ease,
+                opacity .25s ease,
+                visibility .25s ease,
+                padding .35s ease;
+        }
+
+
+        /* ============================================================
+           SHOW ONLY WHEN ACTIVE
+        ============================================================ */
+
+        .pnd-mobile-service-list.active {
+
+            max-height: 500px;
+
+            opacity: 1;
+
+            visibility: visible;
+
+            padding:
+                5px 8px 9px;
+        }
+
+
+
+        /* ============================================================
+           MOBILE SERVICE ITEM
+        ============================================================ */
+
+        .pnd-mobile-service-list
+        .pnd-dropdown-item {
+
+            min-height: 47px;
+
+            padding:
+                7px 9px;
+
+            border-radius: 11px;
+
+            font-size: 12.5px;
+
+            gap: 10px;
+        }
+
+
+        .pnd-mobile-service-list
+        .pnd-dropdown-item > i {
+
+            width: 30px;
+            height: 30px;
+
+            flex: 0 0 30px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+        }
+
+
+        .pnd-mobile-service-list
+        .pnd-dropdown-item:hover {
+
+            transform:
+                translateX(2px);
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(37,99,235,.15),
+                    rgba(6,182,212,.06)
+                );
+        }
+
+
+
+        /* ============================================================
+           ACTIVE SERVICES BUTTON
+        ============================================================ */
+
+        .pnd-mobile-services
+        > button[aria-expanded="true"] {
+
+            color: #ffffff;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(37,99,235,.14),
+                    rgba(6,182,212,.06)
+                );
+        }
+
+
+        .pnd-mobile-services
+        > button[aria-expanded="true"]
+        > span > i {
+
+            color: #38bdf8;
+        }
+
+
+        .pnd-mobile-services
+        > button[aria-expanded="true"]
+        > i {
+
+            color: #60a5fa;
+
+            transform:
+                rotate(180deg);
+        }
+
+
+
+        /* ============================================================
+           TABLET
+        ============================================================ */
+
+        @media (max-width: 1250px) {
+
+            .pnd-header-inner {
+
+                padding:
+                    0 30px;
+            }
+
+
+            .pnd-nav a {
+
+                padding-left: 9px;
+
+                padding-right: 9px;
+            }
+
+
+            .pnd-search {
+
+                max-width: 260px;
+            }
+
+
+        }
+
+
+        @media (max-width: 1050px) {
+
+            :root {
+
+                --header-height: 72px;
+            }
+
+
+            .pnd-search,
+            .pnd-nav,
+            .pnd-start {
+
+                display: none;
+            }
+
+
+            .pnd-mobile-toggle {
+
+                display: flex;
+            }
+
+
+            .pnd-header-inner {
+
+                padding:
+                    0 25px;
+            }
+
+        }
+
+
+
+        /* ============================================================
+           MOBILE
+        ============================================================ */
+
+        @media (max-width: 820px) {
+
+            .pnd-mobile-services {
+
+                margin:
+                    3px 0 6px;
+            }
+
+
+            .pnd-mobile-services > button {
+
+                min-height: 52px;
+
+                padding:
+                    0 14px;
+
+                font-size: 14px;
+            }
+
+
+            .pnd-mobile-service-list {
+
+                padding:
+                    0 7px;
+            }
+
+
+            .pnd-mobile-service-list.active {
+
+                padding:
+                    5px 7px 8px;
+            }
+
+
+            .pnd-mobile-service-list
+            .pnd-dropdown-item {
+
+                min-height: 46px;
+
+                font-size: 12px;
+            }
+
+        }
+
+
+
+        /* ============================================================
+           SMALL MOBILE
+        ============================================================ */
+
+        @media (max-width: 700px) {
+
+            :root {
+
+                --header-height: 67px;
+            }
+
+
+            .pnd-header-inner {
+
+                padding:
+                    0 17px;
+            }
+
+
+            .pnd-logo-img {
+
+                height: 45px;
+
+                max-width: 190px;
+            }
+
+
+            .video-hero {
+
+                min-height: auto;
+
+                padding:
+                    125px 18px 60px;
+            }
+
+
+            .hero-title {
+
+                font-size:
+                    clamp(42px,13vw,62px);
+            }
+
+
+            .hero-description {
+
+                font-size: 15px;
+
+                line-height: 1.7;
+            }
+
+
+            .hero-buttons {
+
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+
+            .hero-primary,
+            .hero-secondary {
+
+                width: 100%;
+            }
+
+
+            .hero-visual {
+
+                min-height: 410px;
+
+                margin-top: 15px;
+            }
+
+
+            .camera-card {
+
+                width: 100%;
+
+                transform: none;
+            }
+
+
+            .camera-orbit {
+
+                width: 340px;
+
+                height: 340px;
+            }
+
+
+            .floating-camera-card {
+
+                padding:
+                    10px 12px;
+            }
+
+
+            .floating-camera-card i {
+
+                width: 34px;
+
+                height: 34px;
+            }
+
+
+            .float-one {
+
+                top: 4%;
+
+                left: -4%;
+            }
+
+
+            .float-two {
+
+                right: -3%;
+
+                bottom: 4%;
+            }
+
+
+            .video-section,
+            .showcase-section,
+            .process-section,
+            .video-cta {
+
+                padding:
+                    75px 18px;
+            }
+
+
+            .section-heading {
+
+                margin-bottom: 35px;
+            }
+
+
+            .services-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 16px;
+            }
+
+
+            .service-card {
+
+                min-height: 350px;
+            }
+
+
+            .showcase-main {
+
+                min-height: 390px;
+            }
+
+
+            .showcase-side {
+
+                grid-template-columns: 1fr;
+
+                grid-template-rows:
+                    260px
+                    260px;
+            }
+
+
+            .why-visual {
+
+                min-height: 340px;
+            }
+
+
+            .lens {
+
+                width: 250px;
+
+                height: 250px;
+
+                border-width: 9px;
+            }
+
+
+            .lens::before {
+
+                inset: 25px;
+            }
+
+
+            .lens::after {
+
+                width: 75px;
+
+                height: 75px;
+            }
+
+
+            .process-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 14px;
+            }
+
+
+            .process-card {
+
+                min-height: auto;
+            }
+
+
+            .stats-section {
+
+                padding:
+                    50px 18px;
+            }
+
+
+            .stats-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+
+            .stat {
+
+                padding:
+                    18px 5px;
+            }
+
+
+            .cta-content h2 {
+
+                font-size:
+                    clamp(36px,12vw,54px);
+            }
+
+
+            footer {
+
+                padding:
+                    25px 18px;
+            }
+
+        }
+
+
+
+        /* ============================================================
+           VERY SMALL MOBILE
+        ============================================================ */
+
+        @media (max-width: 480px) {
+
+            .pnd-mobile-services > button {
+
+                min-height: 50px;
+
+                padding:
+                    0 12px;
+
+                font-size: 13px;
+            }
+
+
+            .pnd-mobile-services > button > span > i {
+
+                font-size: 15px;
+            }
+
+
+            .pnd-mobile-service-list {
+
+                gap: 4px;
+
+                padding:
+                    0 6px;
+            }
+
+
+            .pnd-mobile-service-list.active {
+
+                padding:
+                    4px 6px 7px;
+            }
+
+
+            .pnd-mobile-service-list
+            .pnd-dropdown-item {
+
+                min-height: 44px;
+
+                padding:
+                    6px 8px;
+
+                font-size: 11.5px;
+
+                gap: 9px;
+            }
+
+
+            .pnd-mobile-service-list
+            .pnd-dropdown-item > i {
+
+                width: 28px;
+
+                height: 28px;
+
+                flex-basis: 28px;
+
+                font-size: 12px;
+            }
+
+        }
+
+
+
+        /* ============================================================
+           VERY SMALL DEVICES
+        ============================================================ */
+
+        @media (max-width: 380px) {
+
+            .pnd-logo-img {
+
+                height: 41px;
+
+                max-width: 175px;
+            }
+
+
+            .pnd-mobile-toggle {
+
+                width: 42px;
+
+                height: 42px;
+            }
+
+
+            .hero-title {
+
+                font-size: 40px;
+            }
+
+
+            .hero-visual {
+
+                min-height: 350px;
+            }
+
+
+            .camera-orbit {
+
+                width: 285px;
+
+                height: 285px;
+            }
+
+
+            .camera-title {
+
+                font-size: 18px;
+            }
+
+        }
+
+
+
+        /* =====================================================
+           HERO
+        ====================================================== */
+
+        .video-hero {
+
+            position: relative;
+
+            min-height: 100vh;
+
+            padding:
+                150px 6% 80px;
+
+            display: flex;
+
+            align-items: center;
+
+            overflow: hidden;
+        }
+
+
+        .hero-grid {
+
+            position: absolute;
+
+            inset: 0;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,.025) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,.025) 1px,
+                    transparent 1px
+                );
+
+            background-size: 70px 70px;
+
+            mask-image:
+                linear-gradient(
+                    to bottom,
+                    black,
+                    transparent 85%
+                );
+
+            pointer-events: none;
+        }
+
+
+        .hero-glow {
+
+            position: absolute;
+
+            width: 600px;
+            height: 600px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(37,99,235,.19),
+                    transparent 68%
+                );
+
+            top: 10%;
+            right: -15%;
+
+            filter: blur(10px);
+
+            animation:
+                heroGlow 7s ease-in-out infinite alternate;
+        }
+
+
+        @keyframes heroGlow {
+
+            from {
+                transform: scale(.9);
+            }
+
+            to {
+                transform: scale(1.15);
+            }
+
+        }
+
+
+        .hero-content {
+
+            position: relative;
+
+            z-index: 5;
+
+            max-width: 1400px;
+
+            width: 100%;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0,1fr)
+                minmax(420px,.95fr);
+
+            align-items: center;
+
+            gap: 70px;
+        }
+
+
+        .hero-text {
+
+            animation:
+                heroTextIn 1s ease both;
+        }
+
+
+        @keyframes heroTextIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(35px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+
+        }
+
+
+        .hero-label {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding:
+                8px 13px;
+
+            border-radius: 50px;
+
+            background:
+                rgba(37,99,235,.10);
+
+            border:
+                1px solid rgba(37,99,235,.20);
+
+            color: #93c5fd;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            letter-spacing: .12em;
+
+            text-transform: uppercase;
+
+            margin-bottom: 22px;
+        }
+
+
+        .hero-label span {
+
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+            background:
+                #22d3ee;
+
+            box-shadow:
+                0 0 12px #22d3ee;
+
+            animation:
+                pulseDot 1.6s infinite;
+        }
+
+
+        @keyframes pulseDot {
+
+            50% {
+
+                transform: scale(1.5);
+
+                opacity: .5;
+            }
+
+        }
+
+
+        .hero-title {
+
+            font-size:
+                clamp(46px,6vw,86px);
+
+            line-height: .98;
+
+            font-weight: 700;
+
+            letter-spacing: -.055em;
+
+            margin-bottom: 25px;
+        }
+
+
+        .hero-title .gradient {
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #60a5fa,
+                    #22d3ee,
+                    #a78bfa
+                );
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+        }
+
+
+        .hero-description {
+
+            max-width: 650px;
+
+            color: #94a3b8;
+
+            font-size:
+                clamp(16px,1.5vw,19px);
+
+            line-height: 1.8;
+
+            margin-bottom: 30px;
+        }
+
+
+        .hero-buttons {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 13px;
+        }
+
+
+        .hero-primary {
+
+            min-height: 52px;
+
+            padding:
+                0 23px;
+
+            border-radius: 13px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            color: #fff;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #06b6d4
+                );
+
+            box-shadow:
+                0 15px 35px
+                rgba(37,99,235,.22);
+
+            transition: .3s ease;
+        }
+
+
+        .hero-primary:hover {
+
+            color: #fff;
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 20px 45px
+                rgba(37,99,235,.32);
+        }
+
+
+        .hero-secondary {
+
+            min-height: 52px;
+
+            padding:
+                0 23px;
+
+            border-radius: 13px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            color: #cbd5e1;
+
+            border:
+                1px solid rgba(255,255,255,.12);
+
+            background:
+                rgba(255,255,255,.035);
+
+            transition: .3s ease;
+        }
+
+
+        .hero-secondary:hover {
+
+            color: #fff;
+
+            background:
+                rgba(255,255,255,.07);
+
+            transform:
+                translateY(-3px);
+        }
+
+
+
+        /* =====================================================
+           HERO VISUAL
+        ====================================================== */
+
+        .hero-visual {
+
+            position: relative;
+
+            min-height: 580px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            perspective: 1200px;
+        }
+
+
+        .camera-orbit {
+
+            position: absolute;
+
+            width: 470px;
+
+            height: 470px;
+
+            border:
+                1px solid rgba(96,165,250,.18);
+
+            border-radius: 50%;
+
+            transform:
+                rotateX(67deg)
+                rotateZ(-20deg);
+
+            box-shadow:
+                0 0 70px
+                rgba(37,99,235,.08);
+
+            animation:
+                orbitRotate 15s linear infinite;
+        }
+
+
+        .camera-orbit::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 14px;
+
+            height: 14px;
+
+            border-radius: 50%;
+
+            background:
+                #22d3ee;
+
+            box-shadow:
+                0 0 18px #22d3ee,
+                0 0 40px
+                rgba(34,211,238,.7);
+
+            top: 15%;
+            left: 18%;
+        }
+
+
+        @keyframes orbitRotate {
+
+            to {
+
+                transform:
+                    rotateX(67deg)
+                    rotateZ(340deg);
+            }
+
+        }
+
+
+        .camera-card {
+
+            position: relative;
+
+            width:
+                min(500px,90%);
+
+            aspect-ratio: 16 / 11;
+
+            border-radius: 28px;
+
+            overflow: hidden;
+
+            border:
+                1px solid rgba(255,255,255,.15);
+
+            background:
+                #111c35;
+
+            box-shadow:
+                0 35px 90px rgba(0,0,0,.55),
+                0 0 80px
+                rgba(37,99,235,.12);
+
+            transform:
+                rotateY(-9deg)
+                rotateX(4deg);
+
+            transition:
+                transform .5s ease;
+
+            z-index: 5;
+        }
+
+
+        .camera-card:hover {
+
+            transform:
+                rotateY(0deg)
+                rotateX(0deg)
+                translateY(-8px);
+        }
+
+
+        .camera-card img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            filter:
+                brightness(.76)
+                saturate(1.12);
+
+            transition:
+                transform .8s ease;
+        }
+
+
+        .camera-card:hover img {
+
+            transform:
+                scale(1.07);
+        }
+
+
+        .camera-overlay {
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    transparent 35%,
+                    rgba(0,0,0,.78)
+                );
+        }
+
+
+        .camera-ui {
+
+            position: absolute;
+
+            inset: 0;
+
+            padding: 20px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+        }
+
+
+        .camera-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+
+        .rec {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: .08em;
+        }
+
+
+        .rec-dot {
+
+            width: 8px;
+
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #ef4444;
+
+            box-shadow:
+                0 0 12px #ef4444;
+
+            animation:
+                recBlink 1s infinite;
+        }
+
+
+        @keyframes recBlink {
+
+            50% {
+                opacity: .35;
+            }
+
+        }
+
+
+        .camera-bottom {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: end;
+        }
+
+
+        .camera-title {
+
+            font-size: 23px;
+
+            font-weight: 700;
+        }
+
+
+        .camera-sub {
+
+            color: #cbd5e1;
+
+            font-size: 12px;
+
+            margin-top: 4px;
+        }
+
+
+        .play-button {
+
+            width: 58px;
+
+            height: 58px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #fff;
+
+            font-size: 22px;
+
+            background:
+                rgba(255,255,255,.12);
+
+            border:
+                1px solid rgba(255,255,255,.25);
+
+            backdrop-filter:
+                blur(10px);
+
+            transition: .3s ease;
+        }
+
+
+        .play-button:hover {
+
+            background:
+                rgba(37,99,235,.75);
+
+            transform:
+                scale(1.08);
+        }
+
+
+        .floating-camera-card {
+
+            position: absolute;
+
+            z-index: 8;
+
+            padding:
+                15px 17px;
+
+            border-radius: 17px;
+
+            border:
+                1px solid rgba(255,255,255,.11);
+
+            background:
+                rgba(8,20,38,.78);
+
+            backdrop-filter:
+                blur(15px);
+
+            box-shadow:
+                0 20px 50px
+                rgba(0,0,0,.35);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            animation:
+                floatingCard 4s ease-in-out infinite;
+        }
+
+
+        .floating-camera-card i {
+
+            width: 40px;
+
+            height: 40px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(37,99,235,.15);
+
+            color: #60a5fa;
+
+            font-size: 19px;
+        }
+
+
+        .floating-camera-card strong {
+
+            display: block;
+
+            font-size: 13px;
+        }
+
+
+        .floating-camera-card small {
+
+            color: #64748b;
+
+            font-size: 10px;
+        }
+
+
+        .float-one {
+
+            top: 13%;
+
+            left: 2%;
+        }
+
+
+        .float-two {
+
+            bottom: 14%;
+
+            right: 0;
+
+            animation-delay: -2s;
+        }
+
+
+        @keyframes floatingCard {
+
+            0%,
+            100% {
+
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+
+                transform:
+                    translateY(-14px);
+            }
+
+        }
+
+
+
+        /* =====================================================
+           MARQUEE
+        ====================================================== */
+
+        .video-marquee {
+
+            overflow: hidden;
+
+            border-top:
+                1px solid rgba(255,255,255,.07);
+
+            border-bottom:
+                1px solid rgba(255,255,255,.07);
+
+            background:
+                rgba(255,255,255,.018);
+
+            padding:
+                18px 0;
+        }
+
+
+        .marquee-track {
+
+            display: flex;
+
+            width: max-content;
+
+            animation:
+                marquee 25s linear infinite;
+        }
+
+
+        .marquee-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+            padding:
+                0 25px;
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            letter-spacing: .14em;
+
+            white-space: nowrap;
+        }
+
+
+        .marquee-item i {
+
+            color: #22d3ee;
+        }
+
+
+        @keyframes marquee {
+
+            to {
+
+                transform:
+                    translateX(-50%);
+            }
+
+        }
+
+
+
+        /* =====================================================
+           SECTION COMMON
+        ====================================================== */
+
+        .video-section {
+
+            padding:
+                110px 6%;
+        }
+
+
+        .section-inner {
+
+            max-width: 1300px;
+
+            margin: auto;
+        }
+
+
+        .section-heading {
+
+            max-width: 760px;
+
+            margin-bottom: 55px;
+        }
+
+
+        .section-kicker {
+
+            color: #60a5fa;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            letter-spacing: .16em;
+
+            text-transform: uppercase;
+
+            margin-bottom: 13px;
+        }
+
+
+        .section-title {
+
+            font-size:
+                clamp(34px,4vw,56px);
+
+            line-height: 1.08;
+
+            letter-spacing: -.045em;
+
+            margin-bottom: 18px;
+        }
+
+
+        .section-description {
+
+            color: #94a3b8;
+
+            font-size: 16px;
+
+            line-height: 1.8;
+        }
+
+
+
+        /* =====================================================
+           SERVICES
+        ====================================================== */
+
+        .services-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap: 22px;
+        }
+
+
+        .service-card {
+
+            position: relative;
+
+            min-height: 360px;
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            border:
+                1px solid rgba(255,255,255,.08);
+
+            background:
+                #0b172a;
+
+            transform-style:
+                preserve-3d;
+
+            transition:
+                transform .45s ease,
+                border-color .35s ease,
+                box-shadow .35s ease;
+        }
+
+
+        .service-card:hover {
+
+            transform:
+                translateY(-10px)
+                rotateX(2deg)
+                rotateY(-2deg);
+
+            border-color:
+                rgba(37,99,235,.30);
+
+            box-shadow:
+                0 25px 65px
+                rgba(0,0,0,.35);
+        }
+
+
+        .service-image {
+
+            height: 220px;
+
+            overflow: hidden;
+        }
+
+
+        .service-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            filter:
+                brightness(.72);
+
+            transition:
+                transform .8s ease,
+                filter .5s ease;
+        }
+
+
+        .service-card:hover
+        .service-image img {
+
+            transform:
+                scale(1.10);
+
+            filter:
+                brightness(.88);
+        }
+
+
+        .service-gradient {
+
+            position: absolute;
+
+            top: 100px;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 160px;
+
+            background:
+                linear-gradient(
+                    transparent,
+                    #0b172a
+                );
+        }
+
+
+        .service-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            padding:
+                0 22px 25px;
+        }
+
+
+        .service-icon {
+
+            width: 50px;
+
+            height: 50px;
+
+            margin-top: -25px;
+
+            border-radius: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #06b6d4
+                );
+
+            color: #fff;
+
+            font-size: 20px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(37,99,235,.30);
+
+            position: relative;
+        }
+
+
+        .service-content h3 {
+
+            margin-top: 17px;
+
+            font-size: 21px;
+
+            letter-spacing: -.02em;
+        }
+
+
+        .service-content p {
+
+            color: #94a3b8;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            margin-top: 8px;
+
+            margin-bottom: 0;
+        }
+
+
+
+        /* =====================================================
+           SHOWCASE
+        ====================================================== */
+
+        .showcase-section {
+
+            position: relative;
+
+            padding:
+                120px 6%;
+
+            background:
+                #f8fafc;
+
+            color:
+                #07111f;
+        }
+
+
+        .showcase-section
+        .section-kicker {
+
+            color:
+                #2563eb;
+        }
+
+
+        .showcase-section
+        .section-description {
+
+            color:
+                #64748b;
+        }
+
+
+        .showcase-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1.2fr .8fr;
+
+            gap: 22px;
+        }
+
+
+        .showcase-main {
+
+            position: relative;
+
+            min-height: 550px;
+
+            border-radius: 28px;
+
+            overflow: hidden;
+
+            background:
+                #111827;
+
+            box-shadow:
+                0 25px 70px
+                rgba(15,23,42,.18);
+        }
+
+
+        .showcase-main img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transition:
+                transform .9s ease;
+        }
+
+
+        .showcase-main:hover img {
+
+            transform:
+                scale(1.06);
+        }
+
+
+        .showcase-main::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    transparent 30%,
+                    rgba(0,0,0,.82)
+                );
+        }
+
+
+        .showcase-info {
+
+            position: absolute;
+
+            z-index: 2;
+
+            left: 30px;
+
+            right: 30px;
+
+            bottom: 28px;
+        }
+
+
+        .showcase-info span {
+
+            font-size: 11px;
+
+            letter-spacing: .14em;
+
+            color: #93c5fd;
+
+            text-transform: uppercase;
+        }
+
+
+        .showcase-info h3 {
+
+            color: #fff;
+
+            font-size:
+                clamp(26px,3vw,42px);
+
+            margin-top: 7px;
+        }
+
+
+        .showcase-info p {
+
+            max-width: 600px;
+
+            color: #cbd5e1;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            margin-top: 8px;
+        }
+
+
+        .showcase-side {
+
+            display: grid;
+
+            grid-template-rows:
+                1fr 1fr;
+
+            gap: 22px;
+        }
+
+
+        .mini-showcase {
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 24px;
+
+            min-height: 260px;
+
+            box-shadow:
+                0 20px 50px
+                rgba(15,23,42,.12);
+        }
+
+
+        .mini-showcase img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transition:
+                transform .7s ease;
+        }
+
+
+        .mini-showcase:hover img {
+
+            transform:
+                scale(1.08);
+        }
+
+
+        .mini-showcase::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    transparent,
+                    rgba(0,0,0,.75)
+                );
+        }
+
+
+        .mini-text {
+
+            position: absolute;
+
+            z-index: 2;
+
+            left: 20px;
+
+            right: 20px;
+
+            bottom: 18px;
+
+            color: #fff;
+        }
+
+
+        .mini-text h4 {
+
+            font-size: 20px;
+
+            margin:
+                0 0 4px;
+        }
+
+
+        .mini-text p {
+
+            color: #cbd5e1;
+
+            font-size: 12px;
+
+            margin: 0;
+        }
+
+
+
+        /* =====================================================
+           WHY VIDEO
+        ====================================================== */
+
+        .why-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                .9fr 1.1fr;
+
+            gap: 80px;
+
+            align-items: center;
+        }
+
+
+        .why-visual {
+
+            position: relative;
+
+            min-height: 520px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .lens {
+
+            width: 350px;
+
+            height: 350px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle at 35% 30%,
+                    #334155,
+                    #111827 38%,
+                    #020617 70%
+                );
+
+            border:
+                12px solid #1e293b;
+
+            box-shadow:
+                inset 0 0 45px rgba(0,0,0,.9),
+                0 30px 80px rgba(0,0,0,.45),
+                0 0 70px
+                rgba(37,99,235,.14);
+
+            position: relative;
+
+            animation:
+                lensFloat 5s ease-in-out infinite;
+        }
+
+
+        .lens::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 35px;
+
+            border-radius: 50%;
+
+            border:
+                2px solid rgba(96,165,250,.35);
+
+            box-shadow:
+                0 0 30px
+                rgba(37,99,235,.15);
+        }
+
+
+        .lens::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 110px;
+
+            height: 110px;
+
+            left: 50%;
+
+            top: 50%;
+
+            transform:
+                translate(-50%,-50%);
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle at 30% 30%,
+                    #1e40af,
+                    #020617 70%
+                );
+
+            box-shadow:
+                inset 0 0 25px rgba(0,0,0,.9),
+                0 0 30px
+                rgba(37,99,235,.25);
+        }
+
+
+        @keyframes lensFloat {
+
+            0%,
+            100% {
+
+                transform:
+                    translateY(0)
+                    rotate(0);
+            }
+
+            50% {
+
+                transform:
+                    translateY(-13px)
+                    rotate(3deg);
+            }
+
+        }
+
+
+        .why-list {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 18px;
+        }
+
+
+        .why-item {
+
+            display: flex;
+
+            gap: 17px;
+
+            padding: 20px;
+
+            border-radius: 18px;
+
+            border:
+                1px solid rgba(255,255,255,.07);
+
+            background:
+                rgba(255,255,255,.025);
+
+            transition: .35s ease;
+        }
+
+
+        .why-item:hover {
+
+            transform:
+                translateX(8px);
+
+            background:
+                rgba(37,99,235,.06);
+
+            border-color:
+                rgba(37,99,235,.18);
+        }
+
+
+        .why-icon {
+
+            flex:
+                0 0 45px;
+
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 13px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #60a5fa;
+
+            background:
+                rgba(37,99,235,.12);
+        }
+
+
+        .why-item h4 {
+
+            font-size: 17px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .why-item p {
+
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            margin: 0;
+        }
+
+
+
+        /* =====================================================
+           PROCESS
+        ====================================================== */
+
+        .process-section {
+
+            background:
+                #f8fafc;
+
+            color:
+                #07111f;
+
+            padding:
+                110px 6%;
+        }
+
+
+        .process-section
+        .section-description {
+
+            color:
+                #64748b;
+        }
+
+
+        .process-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4,1fr);
+
+            gap: 18px;
+        }
+
+
+        .process-card {
+
+            position: relative;
+
+            padding: 28px;
+
+            min-height: 250px;
+
+            border-radius: 22px;
+
+            background:
+                #fff;
+
+            border:
+                1px solid #e2e8f0;
+
+            transition:
+                transform .4s ease,
+                box-shadow .4s ease;
+        }
+
+
+        .process-card:hover {
+
+            transform:
+                translateY(-8px);
+
+            box-shadow:
+                0 25px 55px
+                rgba(15,23,42,.12);
+        }
+
+
+        .process-number {
+
+            font-size: 50px;
+
+            line-height: 1;
+
+            font-weight: 700;
+
+            color: #dbeafe;
+
+            margin-bottom: 20px;
+        }
+
+
+        .process-card h3 {
+
+            font-size: 20px;
+
+            margin-bottom: 9px;
+        }
+
+
+        .process-card p {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            margin: 0;
+        }
+
+
+
+        /* =====================================================
+           STATS
+        ====================================================== */
+
+        .stats-section {
+
+            padding:
+                75px 6%;
+
+            background:
+                #050c17;
+        }
+
+
+        .stats-grid {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4,1fr);
+
+            gap: 15px;
+        }
+
+
+        .stat {
+
+            text-align: center;
+
+            padding:
+                25px 10px;
+
+            border-right:
+                1px solid rgba(255,255,255,.08);
+        }
+
+
+        .stat:last-child {
+
+            border-right: 0;
+        }
+
+
+        .stat strong {
+
+            display: block;
+
+            font-size:
+                clamp(30px,4vw,48px);
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #60a5fa,
+                    #22d3ee
+                );
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+        }
+
+
+        .stat span {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            letter-spacing: .08em;
+
+            text-transform: uppercase;
+        }
+
+
+
+        /* =====================================================
+           CTA
+        ====================================================== */
+
+        .video-cta {
+
+            padding:
+                120px 6%;
+
+            position: relative;
+
+            overflow: hidden;
+
+            text-align: center;
+        }
+
+
+        .cta-glow {
+
+            position: absolute;
+
+            width: 500px;
+
+            height: 500px;
+
+            border-radius: 50%;
+
+            left: 50%;
+
+            top: 50%;
+
+            transform:
+                translate(-50%,-50%);
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(37,99,235,.16),
+                    transparent 68%
+                );
+
+            pointer-events: none;
+        }
+
+
+        .cta-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 850px;
+
+            margin: auto;
+        }
+
+
+        .cta-content h2 {
+
+            font-size:
+                clamp(38px,5vw,68px);
+
+            line-height: 1.02;
+
+            letter-spacing: -.05em;
+
+            margin-bottom: 20px;
+        }
+
+
+        .cta-content p {
+
+            color: #94a3b8;
+
+            max-width: 650px;
+
+            margin:
+                0 auto 30px;
+
+            line-height: 1.8;
+        }
+
+
+
+        /* =====================================================
+           FOOTER
+        ====================================================== */
+
+        footer {
+
+            padding:
+                30px 6%;
+
+            border-top:
+                1px solid rgba(255,255,255,.07);
+
+            background:
+                #050c17;
+
+            text-align: center;
+        }
+
+
+        footer p {
+
+            margin: 0;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+
+        footer strong {
+
+            color: #94a3b8;
+        }
+
+
+
+        /* =====================================================
+           SCROLL REVEAL
+        ====================================================== */
+
+        .reveal {
+
+            opacity: 0;
+
+            transform:
+                translateY(45px);
+
+            transition:
+                opacity .8s ease,
+                transform .8s
+                cubic-bezier(.22,.61,.36,1);
+        }
+
+
+        .reveal-left {
+
+            opacity: 0;
+
+            transform:
+                translateX(-50px);
+
+            transition:
+                opacity .8s ease,
+                transform .8s
+                cubic-bezier(.22,.61,.36,1);
+        }
+
+
+        .reveal-right {
+
+            opacity: 0;
+
+            transform:
+                translateX(50px);
+
+            transition:
+                opacity .8s ease,
+                transform .8s
+                cubic-bezier(.22,.61,.36,1);
+        }
+
+
+        .reveal.show,
+        .reveal-left.show,
+        .reveal-right.show {
+
+            opacity: 1;
+
+            transform:
+                translate(0);
+        }
+
+
+
+        /* =====================================================
+           RESPONSIVE — LAPTOP
+        ====================================================== */
+
+        @media (max-width: 1250px) {
+
+            .hero-content {
+
+                gap: 35px;
+            }
+
+
+            .services-grid {
+
+                grid-template-columns:
+                    repeat(3,1fr);
+            }
+
+        }
+
+
+
+        /* =====================================================
+           RESPONSIVE — TABLET
+        ====================================================== */
+
+        @media (max-width: 1050px) {
+
+            .video-hero {
+
+                padding-top:
+                    135px;
+            }
+
+
+            .hero-content {
+
+                grid-template-columns:
+                    1fr;
+
+                text-align: center;
+            }
+
+
+            .hero-description {
+
+                margin-left: auto;
+
+                margin-right: auto;
+            }
+
+
+            .hero-buttons {
+
+                justify-content: center;
+            }
+
+
+            .hero-visual {
+
+                min-height: 520px;
+            }
+
+
+            .services-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+
+            .showcase-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .showcase-main {
+
+                min-height: 500px;
+            }
+
+
+            .showcase-side {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+                grid-template-rows:
+                    280px;
+            }
+
+
+            .why-grid {
+
+                grid-template-columns:
+                    1fr;
+
+                gap: 30px;
+            }
+
+
+            .why-visual {
+
+                min-height: 430px;
+            }
+
+
+            .process-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+
+            .stats-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+
+            .stat {
+
+                border-right: 0;
+            }
+
+        }
+
+
+
+        /* =====================================================
+           REDUCED MOTION
+        ====================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .pnd-dropdown-menu,
+            .pnd-dropdown-item,
+            .pnd-chevron,
+            .pnd-mobile-services *,
+            .pnd-mobile-service-list
+            .pnd-dropdown-item {
+
+                transition:
+                    none !important;
+            }
+
+        }
+
+    
+/* ============================================================
+   FINAL SERVICES DROPDOWN TEXT FIX
+   Prevents any inherited/global typography rule from collapsing
+   desktop service names into vertical one-letter columns.
+============================================================ */
+
+@media (min-width: 1051px) {
+
+    .pnd-dropdown {
+        position: relative !important;
+        width: auto !important;
+        min-width: max-content !important;
+    }
+
+    .pnd-dropdown-menu {
+        width: 340px !important;
+        min-width: 340px !important;
+        max-width: calc(100vw - 32px) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .pnd-dropdown-item {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+    }
+
+    .pnd-dropdown-item span {
+        display: block !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        width: auto !important;
+        writing-mode: horizontal-tb !important;
+        text-orientation: mixed !important;
+        white-space: nowrap !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+    }
+}
+
+/* ============================================================
+   FINAL RESPONSIVE PATCH — PHONE / TABLET / LAPTOP
+   This block is intentionally last so it overrides earlier
+   desktop rules without changing the page content.
+============================================================ */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden !important;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img,
+video,
+iframe,
+svg,
+canvas {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+section,
+header,
+footer,
+main,
+div {
+    max-width: 100%;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, a, span, strong, small {
+    overflow-wrap: anywhere;
+}
+
+/* ---------- LARGE LAPTOP ---------- */
+@media (max-width: 1200px) {
+
+    .pnd-header-inner {
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+        gap: 16px !important;
+    }
+
+    .pnd-search {
+        max-width: 220px !important;
+    }
+
+    .pnd-nav {
+        gap: 0 !important;
+    }
+
+    .pnd-nav a {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        font-size: 13px !important;
+    }
+
+    .video-hero {
+        padding-left: 4% !important;
+        padding-right: 4% !important;
+    }
+
+    .hero-content {
+        gap: 40px !important;
+    }
+
+    .hero-title {
+        font-size: clamp(46px, 6vw, 76px) !important;
+    }
+
+    .camera-card {
+        width: min(470px, 100%) !important;
+    }
+
+    .camera-orbit {
+        width: 430px !important;
+        height: 430px !important;
+    }
+
+    .video-section,
+    .showcase-section,
+    .process-section,
+    .video-cta {
+        padding-left: 4% !important;
+        padding-right: 4% !important;
+    }
+}
+
+/* ---------- TABLET / SMALL LAPTOP ---------- */
+@media (max-width: 1050px) {
+
+    :root {
+        --header-height: 72px;
+    }
+
+    .pnd-header-inner {
+        padding: 0 22px !important;
+    }
+
+    .pnd-search,
+    .pnd-nav,
+    .pnd-start {
+        display: none !important;
+    }
+
+    .pnd-mobile-toggle {
+        display: flex !important;
+        flex: 0 0 auto;
+    }
+
+    .video-hero {
+        min-height: auto !important;
+        padding: 125px 28px 70px !important;
+    }
+
+    .hero-content {
+        width: min(900px, 100%) !important;
+        grid-template-columns: 1fr !important;
+        gap: 35px !important;
+        text-align: center;
+    }
+
+    .hero-text {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .hero-label {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-title {
+        max-width: 850px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-description {
+        max-width: 720px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .hero-buttons {
+        justify-content: center !important;
+    }
+
+    .hero-visual {
+        width: 100%;
+        min-height: 500px !important;
+        margin: 0 auto;
+    }
+
+    .camera-card {
+        width: min(540px, 86vw) !important;
+    }
+
+    .camera-orbit {
+        width: min(450px, 70vw) !important;
+        height: min(450px, 70vw) !important;
+    }
+
+    .float-one {
+        left: max(0px, 4%) !important;
+    }
+
+    .float-two {
+        right: max(0px, 4%) !important;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .showcase-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .showcase-main {
+        min-height: 500px !important;
+    }
+
+    .showcase-side {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: 280px !important;
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr !important;
+        gap: 35px !important;
+    }
+
+    .why-visual {
+        min-height: 420px !important;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .stat {
+        border-right: 0 !important;
+    }
+
+    .video-section,
+    .showcase-section,
+    .process-section,
+    .video-cta {
+        padding-top: 85px !important;
+        padding-bottom: 85px !important;
+    }
+}
+
+/* ---------- TABLET PORTRAIT ---------- */
+@media (max-width: 820px) {
+
+    .pnd-mobile-menu {
+        width: min(390px, 92vw) !important;
+        padding: 22px !important;
+    }
+
+    .video-hero {
+        padding: 115px 22px 60px !important;
+    }
+
+    .hero-title {
+        font-size: clamp(40px, 9vw, 64px) !important;
+        line-height: 1 !important;
+    }
+
+    .hero-description {
+        font-size: 15px !important;
+        line-height: 1.7 !important;
+    }
+
+    .hero-buttons {
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+    }
+
+    .hero-primary,
+    .hero-secondary {
+        min-height: 50px !important;
+    }
+
+    .hero-visual {
+        min-height: 440px !important;
+    }
+
+    .camera-card {
+        width: min(500px, 92vw) !important;
+        border-radius: 22px !important;
+    }
+
+    .camera-ui {
+        padding: 16px !important;
+    }
+
+    .camera-title {
+        font-size: 20px !important;
+    }
+
+    .play-button {
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 19px !important;
+    }
+
+    .floating-camera-card {
+        padding: 10px 12px !important;
+        gap: 9px !important;
+    }
+
+    .floating-camera-card i {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 16px !important;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .service-card {
+        min-height: 0 !important;
+    }
+
+    .service-image {
+        height: 230px !important;
+    }
+
+    .showcase-main {
+        min-height: 430px !important;
+    }
+
+    .showcase-side {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: repeat(2, 250px) !important;
+    }
+
+    .why-visual {
+        min-height: 360px !important;
+    }
+
+    .lens {
+        width: min(300px, 72vw) !important;
+        height: min(300px, 72vw) !important;
+        border-width: 9px !important;
+    }
+
+    .lens::before {
+        inset: 27px !important;
+    }
+
+    .lens::after {
+        width: 82px !important;
+        height: 82px !important;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .process-card {
+        min-height: 0 !important;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .video-section,
+    .showcase-section,
+    .process-section,
+    .video-cta {
+        padding: 70px 22px !important;
+    }
+
+    .section-heading {
+        margin-bottom: 35px !important;
+    }
+
+    .section-title {
+        font-size: clamp(32px, 7vw, 50px) !important;
+    }
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 600px) {
+
+    :root {
+        --header-height: 66px;
+    }
+
+    .pnd-header {
+        top: 3px !important;
+    }
+
+    .pnd-header-inner {
+        padding: 0 15px !important;
+    }
+
+    .pnd-logo-img {
+        height: 43px !important;
+        max-width: min(190px, 62vw) !important;
+        object-fit: contain;
+    }
+
+    .pnd-mobile-toggle {
+        width: 43px !important;
+        height: 43px !important;
+        border-radius: 12px !important;
+    }
+
+    .pnd-mobile-menu {
+        width: min(370px, 94vw) !important;
+        padding: 20px 16px !important;
+    }
+
+    .video-hero {
+        padding: 105px 17px 52px !important;
+    }
+
+    .hero-content {
+        gap: 25px !important;
+    }
+
+    .hero-label {
+        max-width: 100%;
+        font-size: 10px !important;
+        letter-spacing: .09em !important;
+        padding: 7px 10px !important;
+    }
+
+    .hero-title {
+        font-size: clamp(38px, 12.5vw, 56px) !important;
+        line-height: .98 !important;
+        letter-spacing: -.045em !important;
+        margin-bottom: 20px !important;
+    }
+
+    .hero-description {
+        font-size: 14px !important;
+        line-height: 1.7 !important;
+        margin-bottom: 23px !important;
+    }
+
+    .hero-buttons {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+    }
+
+    .hero-primary,
+    .hero-secondary {
+        width: 100% !important;
+        min-height: 50px !important;
+        padding: 0 16px !important;
+    }
+
+    .hero-visual {
+        min-height: 350px !important;
+        margin-top: 0 !important;
+        overflow: visible;
+    }
+
+    .camera-orbit {
+        width: min(300px, 75vw) !important;
+        height: min(300px, 75vw) !important;
+    }
+
+    .camera-card {
+        width: min(100%, 390px) !important;
+        aspect-ratio: 16 / 11 !important;
+        border-radius: 19px !important;
+        transform: none !important;
+    }
+
+    .camera-card:hover {
+        transform: none !important;
+    }
+
+    .camera-ui {
+        padding: 12px !important;
+    }
+
+    .camera-title {
+        font-size: 17px !important;
+    }
+
+    .camera-sub {
+        font-size: 10px !important;
+    }
+
+    .play-button {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 17px !important;
+    }
+
+    .floating-camera-card {
+        max-width: 145px !important;
+        padding: 8px 9px !important;
+        border-radius: 12px !important;
+        gap: 7px !important;
+    }
+
+    .floating-camera-card i {
+        width: 30px !important;
+        height: 30px !important;
+        border-radius: 9px !important;
+        font-size: 14px !important;
+    }
+
+    .floating-camera-card strong {
+        font-size: 10px !important;
+    }
+
+    .floating-camera-card small {
+        font-size: 8px !important;
+    }
+
+    .float-one {
+        top: 3% !important;
+        left: 0 !important;
+    }
+
+    .float-two {
+        right: 0 !important;
+        bottom: 3% !important;
+    }
+
+    .video-marquee {
+        padding: 13px 0 !important;
+    }
+
+    .marquee-item {
+        gap: 15px !important;
+        padding: 0 15px !important;
+        font-size: 9px !important;
+    }
+
+    .video-section,
+    .showcase-section,
+    .process-section,
+    .video-cta {
+        padding: 58px 17px !important;
+    }
+
+    .section-heading {
+        margin-bottom: 30px !important;
+    }
+
+    .section-kicker {
+        font-size: 10px !important;
+        letter-spacing: .13em !important;
+    }
+
+    .section-title {
+        font-size: clamp(30px, 9.5vw, 43px) !important;
+        line-height: 1.05 !important;
+        margin-bottom: 14px !important;
+    }
+
+    .section-description {
+        font-size: 14px !important;
+        line-height: 1.7 !important;
+    }
+
+    .service-card {
+        border-radius: 18px !important;
+    }
+
+    .service-image {
+        height: 205px !important;
+    }
+
+    .service-content {
+        padding: 0 17px 20px !important;
+    }
+
+    .service-icon {
+        width: 46px !important;
+        height: 46px !important;
+        margin-top: -23px !important;
+        border-radius: 13px !important;
+    }
+
+    .service-content h3 {
+        margin-top: 14px !important;
+        font-size: 19px !important;
+    }
+
+    .service-content p {
+        font-size: 13px !important;
+        line-height: 1.65 !important;
+    }
+
+    .showcase-main {
+        min-height: 330px !important;
+        border-radius: 20px !important;
+    }
+
+    .showcase-side {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: repeat(2, 205px) !important;
+        gap: 14px !important;
+    }
+
+    .why-grid {
+        gap: 20px !important;
+    }
+
+    .why-visual {
+        min-height: 300px !important;
+    }
+
+    .lens {
+        width: min(250px, 68vw) !important;
+        height: min(250px, 68vw) !important;
+        border-width: 8px !important;
+    }
+
+    .lens::before {
+        inset: 23px !important;
+    }
+
+    .lens::after {
+        width: 68px !important;
+        height: 68px !important;
+    }
+
+    .process-card {
+        padding: 22px !important;
+        border-radius: 17px !important;
+    }
+
+    .process-number {
+        font-size: 42px !important;
+        margin-bottom: 14px !important;
+    }
+
+    .process-card h3 {
+        font-size: 18px !important;
+    }
+
+    .process-card p {
+        font-size: 13px !important;
+    }
+
+    .stats-section {
+        padding: 45px 17px !important;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0 !important;
+    }
+
+    .stat {
+        padding: 17px 5px !important;
+    }
+
+    .stat strong {
+        font-size: clamp(27px, 8vw, 40px) !important;
+    }
+
+    .stat span {
+        font-size: 9px !important;
+        line-height: 1.4;
+    }
+
+    .video-cta {
+        padding-top: 65px !important;
+        padding-bottom: 65px !important;
+    }
+
+    .cta-content h2 {
+        font-size: clamp(34px, 11vw, 50px) !important;
+        line-height: 1 !important;
+    }
+
+    .cta-content p {
+        font-size: 14px !important;
+        line-height: 1.7 !important;
+    }
+
+    footer {
+        padding: 24px 17px !important;
+    }
+
+    footer p {
+        font-size: 11px !important;
+    }
+}
+
+/* ---------- SMALL PHONES ---------- */
+@media (max-width: 380px) {
+
+    .pnd-header-inner {
+        padding: 0 12px !important;
+    }
+
+    .pnd-logo-img {
+        height: 39px !important;
+        max-width: 175px !important;
+    }
+
+    .pnd-mobile-toggle {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 20px !important;
+    }
+
+    .pnd-mobile-menu {
+        width: 95vw !important;
+        padding: 18px 13px !important;
+    }
+
+    .video-hero {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .hero-title {
+        font-size: 37px !important;
+    }
+
+    .hero-visual {
+        min-height: 310px !important;
+    }
+
+    .camera-orbit {
+        width: 245px !important;
+        height: 245px !important;
+    }
+
+    .camera-card {
+        width: 100% !important;
+    }
+
+    .floating-camera-card {
+        transform: scale(.88) !important;
+    }
+
+    .showcase-main {
+        min-height: 285px !important;
+    }
+
+    .showcase-side {
+        grid-template-rows: repeat(2, 180px) !important;
+    }
+
+    .video-section,
+    .showcase-section,
+    .process-section,
+    .video-cta {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .section-title {
+        font-size: 29px !important;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+/* ---------- TOUCH DEVICES ---------- */
+@media (hover: none) and (pointer: coarse) {
+
+    .camera-card:hover,
+    .service-card:hover,
+    .hero-primary:hover,
+    .hero-secondary:hover {
+        transform: none !important;
+    }
+
+    .camera-card:hover img,
+    .service-card:hover .service-image img {
+        transform: none !important;
+    }
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+        /* =====================================================
+           VIDEOGRAPHY TEAM LEAD — JERIN JOSE
+        ====================================================== */
+
+        .videography-lead-section {
+            position: relative;
+            padding: 105px 6%;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 12% 50%, rgba(37,99,235,.13), transparent 34%),
+                linear-gradient(135deg, #0b172a, #07111f 70%);
+            border-top: 1px solid rgba(255,255,255,.055);
+            border-bottom: 1px solid rgba(255,255,255,.055);
+        }
+
+        .videography-lead-section::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            right: -180px;
+            top: -190px;
+            border-radius: 50%;
+            background: rgba(6,182,212,.08);
+            filter: blur(55px);
+            pointer-events: none;
+        }
+
+        .videography-lead-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(300px,.82fr) minmax(0,1.18fr);
+            align-items: center;
+            gap: clamp(38px,6vw,85px);
+        }
+
+        .videography-lead-photo-wrap {
+            position: relative;
+            max-width: 440px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 13px;
+            border: 1px solid rgba(96,165,250,.24);
+            border-radius: 28px;
+            background: linear-gradient(145deg, rgba(37,99,235,.16), rgba(6,182,212,.035));
+            box-shadow: 0 30px 80px rgba(0,0,0,.35);
+        }
+
+        .videography-lead-photo {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            display: block;
+            object-fit: cover;
+            object-position: center 25%;
+            border-radius: 19px;
+            background: #111c35;
+            filter: saturate(.92);
+        }
+
+        .videography-lead-photo-tag {
+            position: absolute;
+            left: 28px;
+            right: 28px;
+            bottom: 27px;
+            padding: 14px 17px;
+            border: 1px solid rgba(255,255,255,.14);
+            border-radius: 14px;
+            background: rgba(7,17,31,.82);
+            backdrop-filter: blur(14px);
+            color: #fff;
+        }
+
+        .videography-lead-photo-tag strong {
+            display: block;
+            font-size: 15px;
+            line-height: 1.35;
+        }
+
+        .videography-lead-photo-tag span {
+            display: block;
+            margin-top: 3px;
+            color: #93c5fd;
+            font-size: 11px;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+        }
+
+        .videography-lead-copy {
+            max-width: 760px;
+        }
+
+        .videography-lead-copy .section-title {
+            margin-bottom: 22px;
+        }
+
+        .videography-lead-message {
+            color: #cbd5e1;
+            font-size: clamp(15px,1.25vw,17px);
+            line-height: 1.95;
+        }
+
+        .videography-lead-message p {
+            margin-bottom: 17px;
+        }
+
+        .videography-lead-signature {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 30px;
+            padding-top: 23px;
+            border-top: 1px solid rgba(255,255,255,.11);
+        }
+
+        .videography-lead-signature-mark {
+            width: 46px;
+            height: 46px;
+            flex: 0 0 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 19px;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            box-shadow: 0 10px 25px rgba(37,99,235,.2);
+        }
+
+        .videography-lead-signature strong {
+            display: block;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .videography-lead-signature span {
+            display: block;
+            margin-top: 3px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 850px) {
+            .videography-lead-section {
+                padding: 80px 5%;
+            }
+
+            .videography-lead-inner {
+                grid-template-columns: minmax(0,1fr);
+                gap: 38px;
+            }
+
+            .videography-lead-photo-wrap {
+                max-width: 370px;
+            }
+
+            .videography-lead-copy {
+                max-width: 700px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .videography-lead-section {
+                padding: 68px 18px;
+            }
+
+            .videography-lead-photo-wrap {
+                max-width: 100%;
+                padding: 9px;
+                border-radius: 22px;
+            }
+
+            .videography-lead-photo {
+                border-radius: 15px;
+            }
+
+            .videography-lead-photo-tag {
+                left: 20px;
+                right: 20px;
+                bottom: 20px;
+                padding: 11px 13px;
+            }
+
+            .videography-lead-signature {
+                align-items: flex-start;
+            }
+        }
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     TOP LED
+========================================================== -->
+
+<div class="pnd-top-led"></div>
+
+
+
+<!-- =========================================================
+     HEADER
+========================================================== -->
+
+<header
+    class="pnd-header"
+    id="pndHeader"
+>
+
+    <div class="pnd-header-inner">
+
+
+        <!-- LOGO -->
+
+        <a
+            href="index.html"
+            aria-label="Pixel Nest Digital Home"
+        >
+
+            <img
+                src="img/Glossy JG Web Studio Logo-2 .png"
+                alt="Pixel Nest Digital Logo"
+                class="pnd-logo-img"
+            >
+
+        </a>
+
+
+
+        <!-- DESKTOP SEARCH -->
+
+        <div class="pnd-search">
+
+            <input
+                type="search"
+                placeholder="Search JO-GEO Web Studio..."
+                aria-label="Search"
+            >
+
+            <i class="bi bi-search"></i>
+
+        </div>
+
+
+
+        <!-- DESKTOP NAV -->
+
+        <nav class="pnd-nav">
+
+
+            <a href="index.html">
+                Home
+            </a>
+
+
+            <a href="about.html">
+                About
+            </a>
+
+
+
+            <!-- SERVICES -->
+
+            <div class="pnd-dropdown">
+
+                <a
+                    href="#"
+                    class="pnd-nav-link"
+                    onclick="return false;"
+                >
+
+                    Services
+
+                    <i
+                        class="bi bi-chevron-down pnd-chevron"
+                    ></i>
+
+                </a>
+
+
+                <div class="pnd-dropdown-menu">
+
+
+                    <a
+                        href="website_development.html"
+                        class="pnd-dropdown-item"
+                    >
+
+                        <i class="bi bi-code-slash"></i>
+
+                        <span>
+                            Website Development
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="web_applications.html"
+                        class="pnd-dropdown-item"
+                    >
+
+                        <i class="bi bi-window-stack"></i>
+
+                        <span>
+                            Web Applications
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="digital-content.html"
+                        class="pnd-dropdown-item"
+                    >
+
+                        <i class="bi bi-cloud"></i>
+
+                        <span>
+                            Social Media &amp; Content Creation
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="logo-brand-design.html"
+                        class="pnd-dropdown-item"
+                    >
+
+                        <i class="bi bi-palette"></i>
+
+                        <span>
+                            Logo &amp; Brand Design
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="photography.html"
+                        class="pnd-dropdown-item"
+                    >
+
+                        <i class="bi bi-camera"></i>
+
+                        <span>
+                            Photography
+                        </span>
+
+                    </a>
+
+
+                    <!-- <a
+                        href="videography.html"
+                        class="pnd-dropdown-item"
+                    >
+
+                        <i class="bi bi-camera-video"></i>
+
+                        <span>
+                            Videography
+                        </span>
+
+                    </a> -->
+
+
+                </div>
+
+            </div>
+
+
+
+            
+
+
+            <a href="Portfolio.html">
+                Portfolio
+            </a>
+
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+
+        </nav>
+
+
+
+        <!-- DESKTOP CTA -->
+
+        <a
+            href="https://wa.me/917736755820?text=Hello%20Pixel%20Nest%20Digital%2C%20I%20would%20like%20to%20discuss%20a%20videography%20project."
+            class="pnd-start"
+            target="_blank"
+            rel="noopener"
+        >
+
+            Discuss Project
+
+            <i class="bi bi-arrow-up-right"></i>
+
+        </a>
+
+
+
+        <!-- MOBILE BUTTON -->
+
+        <button
+            type="button"
+            class="pnd-mobile-toggle"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+            aria-expanded="false"
+        >
+
+            <i class="bi bi-three-dots-vertical"></i>
+
+        </button>
+
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     MOBILE OVERLAY
+========================================================== -->
+
+<div
+    class="pnd-mobile-overlay"
+    id="mobileOverlay"
+></div>
+
+
+
+<!-- =========================================================
+     MOBILE MENU
+========================================================== -->
+
+<aside
+    class="pnd-mobile-menu"
+    id="mobileMenu"
+    aria-hidden="true"
+>
+
+
+    <div class="pnd-mobile-top">
+
+
+        <a href="index.html">
+
+            <img
+                src="img/Glossy JG Web Studio Logo-2 .png"
+                alt="Pixel Nest Digital Logo"
+                class="pnd-mobile-logo"
+            >
+
+        </a>
+
+
+        <button
+            type="button"
+            class="pnd-mobile-close"
+            id="mobileCloseBtn"
+            aria-label="Close menu"
+        >
+
+            <i class="bi bi-x-lg"></i>
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- MOBILE SEARCH -->
+
+    <div class="pnd-mobile-search">
+
+        <input
+            type="search"
+            placeholder="Search..."
+            aria-label="Mobile search"
+        >
+
+        <i class="bi bi-search"></i>
+
+    </div>
+
+
+
+    <!-- MOBILE LINKS -->
+
+    <nav class="pnd-mobile-links">
+
+
+        <!-- HOME -->
+
+        <a
+            href="index.html"
+            class="pnd-mobile-link"
+        >
+
+            <span>
+
+                <i class="bi bi-house-door"></i>
+
+                Home
+
+            </span>
+
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+
+
+        <!-- ABOUT -->
+
+        <a
+            href="about.html"
+            class="pnd-mobile-link"
+        >
+
+            <span>
+
+                <i class="bi bi-info-circle"></i>
+
+                About
+
+            </span>
+
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+
+
+        <!-- =====================================================
+             MOBILE SERVICES
+             
+             CLOSED BY DEFAULT
+             OPENS ONLY AFTER CLICKING SERVICES BUTTON
+        ====================================================== -->
+
+        <div
+            class="pnd-mobile-services"
+            id="pndMobileServices"
+        >
+
+
+            <!-- SERVICES BUTTON -->
+
+            <button
+                type="button"
+                id="mobileServicesBtn"
+                aria-expanded="false"
+                aria-controls="mobileServicesList"
+            >
+
+                <span>
+
+                    <i class="bi bi-grid"></i>
+
+                    Services
+
+                </span>
+
+
+                <i
+                    class="bi bi-chevron-down"
+                    id="mobileServicesIcon"
+                ></i>
+
+            </button>
+
+
+
+            <!-- SERVICES LIST -->
+
+            <div
+                class="pnd-mobile-service-list"
+                id="mobileServicesList"
+            >
+
+
+                <a
+                    href="website_development.html"
+                    class="pnd-dropdown-item"
+                >
+
+                    <i class="bi bi-code-slash"></i>
+
+                    <span>
+                        Website Development
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="web_applications.html"
+                    class="pnd-dropdown-item"
+                >
+
+                    <i class="bi bi-window-stack"></i>
+
+                    <span>
+                        Web Applications
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="digital-content.html"
+                    class="pnd-dropdown-item"
+                >
+
+                    <i class="bi bi-cloud"></i>
+
+                    <span>
+                        Social Media &amp; Content Creation
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="logo-brand-design.html"
+                    class="pnd-dropdown-item"
+                >
+
+                    <i class="bi bi-palette"></i>
+
+                    <span>
+                        Logo &amp; Brand Design
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="photography.html"
+                    class="pnd-dropdown-item"
+                >
+
+                    <i class="bi bi-camera"></i>
+
+                    <span>
+                        Photography
+                    </span>
+
+                </a>
+
+
+                <!-- <a
+                    href="videography.html"
+                    class="pnd-dropdown-item"
+                >
+
+                    <i class="bi bi-camera-video"></i>
+
+                    <span>
+                        Videography
+                    </span>
+
+                </a> -->
+
+
+            </div>
+
+        </div>
+
+
+
+        
+
+
+
+        <!-- PORTFOLIO -->
+
+        <a
+            href="Portfolio.html"
+            class="pnd-mobile-link"
+        >
+
+            <span>
+
+                <i class="bi bi-grid"></i>
+
+                Portfolio
+
+            </span>
+
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+
+
+        <!-- CONTACT -->
+
+        <a
+            href="contact.html"
+            class="pnd-mobile-link"
+        >
+
+            <span>
+
+                <i class="bi bi-envelope"></i>
+
+                Contact
+
+            </span>
+
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+
+    </nav>
+
+
+
+    <!-- MOBILE CTA -->
+
+    <a
+        href="https://wa.me/917736755820?text=Hello%20Pixel%20Nest%20Digital%2C%20I%20would%20like%20to%20discuss%20a%20videography%20project."
+        target="_blank"
+        rel="noopener"
+        class="pnd-mobile-cta"
+    >
+
+        Discuss Your Project
+
+        <i class="bi bi-whatsapp"></i>
+
+    </a>
+
+
+</aside>
+
+
+
+<!-- =========================================================
+     HERO
+========================================================== -->
+
+<section class="video-hero">
+
+    <div class="hero-grid"></div>
+
+    <div class="hero-glow"></div>
+
+
+    <div class="hero-content">
+
+
+        <div class="hero-text">
+
+
+            <div class="hero-label">
+
+                <span></span>
+
+                JO-GEO Web Studio / Videography
+
+            </div>
+
+
+            <h1 class="hero-title">
+
+                Stories that
+
+                <span class="gradient">
+                    move.
+                </span>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                We turn ideas, people and moments into cinematic
+                visual experiences. From brand films and events to
+                promotional videos and social content, we create
+                videos designed to capture attention and tell your story.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+
+                <a
+                    href="#services"
+                    class="hero-primary"
+                >
+
+                    Explore Video Services
+
+                    <i class="bi bi-arrow-down"></i>
+
+                </a>
+
+
+            <a
+    href="https://wa.me/917736755820?text=Hello%20JO-GEO%20Web%20Studio%2C%20I%20want%20to%20create%20a%20video."
+    target="_blank"
+    rel="noopener"
+    class="hero-secondary"
+>
+
+                    <i class="bi bi-whatsapp"></i>
+
+                    Start a Video Project
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- HERO VISUAL -->
+
+        <div class="hero-visual">
+
+
+            <div class="camera-orbit"></div>
+
+
+            <div class="floating-camera-card float-one">
+
+                <i class="bi bi-camera-reels"></i>
+
+                <div>
+
+                    <strong>
+                        Cinematic Production
+                    </strong>
+
+                    <small>
+                        Concept → Shoot → Edit
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="camera-card">
+
+
+                <img
+                    src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=85"
+                    alt="Cinematic video production"
+                >
+
+
+                <div class="camera-overlay"></div>
+
+
+                <div class="camera-ui">
+
+
+                    <div class="camera-top">
+
+                        <div class="rec">
+
+                            <span class="rec-dot"></span>
+
+                            REC
+
+                        </div>
+
+
+                        <span>
+                            4K / 24 FPS
+                        </span>
+
+                    </div>
+
+
+                    <div class="camera-bottom">
+
+
+                        <div>
+
+                            <div class="camera-title">
+                                CREATE THE FRAME
+                            </div>
+
+                            <div class="camera-sub">
+                                Pixel Nest Digital
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="#showcase"
+                            class="play-button"
+                            aria-label="View video work"
+                        >
+
+                            <i class="bi bi-play-fill"></i>
+
+                        </a>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="floating-camera-card float-two">
+
+                <i class="bi bi-film"></i>
+
+                <div>
+
+                    <strong>
+                        Visual Storytelling
+                    </strong>
+
+                    <small>
+                        Every frame matters
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     MARQUEE
+========================================================== -->
+
+<section class="video-marquee">
+
+    <div class="marquee-track">
+
+
+        <div class="marquee-item">
+            BRAND FILMS
+            <i class="bi bi-stars"></i>
+        </div>
+
+
+        <div class="marquee-item">
+            EVENT VIDEOS
+            <i class="bi bi-stars"></i>
+        </div>
+
+
+        <div class="marquee-item">
+            PROMOTIONAL VIDEOS
+            <i class="bi bi-stars"></i>
+        </div>
+
+
+        <div class="marquee-item">
+            SOCIAL MEDIA CONTENT
+            <i class="bi bi-stars"></i>
+        </div>
+
+
+        <div class="marquee-item">
+            CINEMATIC STORIES
+            <i class="bi bi-stars"></i>
+        </div>
+
+
+        <div class="marquee-item">
+            VIDEO EDITING
+            <i class="bi bi-stars"></i>
+        </div>
+
+
+        <div class="marquee-item">
+            BRAND FILMS
+            <i class="bi bi-stars"></i>
+        </div>
+
+
+        <div class="marquee-item">
+            EVENT VIDEOS
+            <i class="bi bi-stars"></i>
+        </div>
+
+
+        <div class="marquee-item">
+            PROMOTIONAL VIDEOS
+            <i class="bi bi-stars"></i>
+        </div>
+
+
+        <div class="marquee-item">
+            SOCIAL MEDIA CONTENT
+            <i class="bi bi-stars"></i>
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     SERVICES
+========================================================== -->
+
+<section
+    class="video-section"
+    id="services"
+>
+
+    <div class="section-inner">
+
+
+        <div class="section-heading reveal">
+
+
+            <div class="section-kicker">
+                WHAT WE CREATE
+            </div>
+
+
+            <h2 class="section-title">
+                Video services built around your story.
+            </h2>
+
+
+            <p class="section-description">
+
+                From the first concept to the final frame, our video
+                services combine creative direction, production and
+                post-production to create content that feels intentional.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="services-grid">
+
+
+            <article class="service-card reveal">
+
+                <div class="service-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=85"
+                        alt="Brand video production"
+                        loading="lazy"
+                    >
+
+                </div>
+
+
+                <div class="service-gradient"></div>
+
+
+                <div class="service-content">
+
+                    <div class="service-icon">
+
+                        <i class="bi bi-camera-reels"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Brand Films
+                    </h3>
+
+
+                    <p>
+
+                        Cinematic brand stories that communicate your
+                        identity, values and vision.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <article class="service-card reveal">
+
+                <div class="service-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85"
+                        alt="Event videography"
+                        loading="lazy"
+                    >
+
+                </div>
+
+
+                <div class="service-gradient"></div>
+
+
+                <div class="service-content">
+
+                    <div class="service-icon">
+
+                        <i class="bi bi-calendar-event"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Event Videography
+                    </h3>
+
+
+                    <p>
+
+                        Capture conferences, celebrations, launches,
+                        cultural events and memorable moments.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <article class="service-card reveal">
+
+                <div class="service-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1586899028174-e7098604235b?auto=format&fit=crop&w=1000&q=85"
+                        alt="Promotional video"
+                        loading="lazy"
+                    >
+
+                </div>
+
+
+                <div class="service-gradient"></div>
+
+
+                <div class="service-content">
+
+                    <div class="service-icon">
+
+                        <i class="bi bi-megaphone"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Promotional Videos
+                    </h3>
+
+
+                    <p>
+
+                        High-impact promotional videos created to
+                        showcase products, services and campaigns.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <article class="service-card reveal">
+
+                <div class="service-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1000&q=85"
+                        alt="Social media video content"
+                        loading="lazy"
+                    >
+
+                </div>
+
+
+                <div class="service-gradient"></div>
+
+
+                <div class="service-content">
+
+                    <div class="service-icon">
+
+                        <i class="bi bi-phone"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Social Media Videos
+                    </h3>
+
+
+                    <p>
+
+                        Short-form content, reels and vertical videos
+                        designed for today's social platforms.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <article class="service-card reveal">
+
+                <div class="service-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=85"
+                        alt="Video editing"
+                        loading="lazy"
+                    >
+
+                </div>
+
+
+                <div class="service-gradient"></div>
+
+
+                <div class="service-content">
+
+                    <div class="service-icon">
+
+                        <i class="bi bi-scissors"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Video Editing
+                    </h3>
+
+
+                    <p>
+
+                        Professional editing, transitions, pacing,
+                        colour treatment, sound and motion graphics.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <article class="service-card reveal">
+
+                <div class="service-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1000&q=85"
+                        alt="Creative video production"
+                        loading="lazy"
+                    >
+
+                </div>
+
+
+                <div class="service-gradient"></div>
+
+
+                <div class="service-content">
+
+                    <div class="service-icon">
+
+                        <i class="bi bi-lightbulb"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Creative Production
+                    </h3>
+
+
+                    <p>
+
+                        Creative concepts, visual direction and production
+                        planning that turn ideas into moving stories.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     SHOWCASE
+========================================================== -->
+
+<section
+    class="showcase-section"
+    id="showcase"
+>
+
+    <div class="section-inner">
+
+
+        <div class="section-heading reveal">
+
+
+            <div class="section-kicker">
+                VISUAL STORIES
+            </div>
+
+
+            <h2 class="section-title">
+                Every frame has a purpose.
+            </h2>
+
+
+            <p class="section-description">
+
+                We combine composition, movement, lighting, sound and
+                editing to create videos that feel natural, cinematic
+                and connected to the brand.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="showcase-grid">
+
+
+            <div class="showcase-main reveal-left">
+
+
+                <img
+                    src="https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=1500&q=85"
+                    alt="Cinematic filmmaking"
+                    loading="lazy"
+                >
+
+
+                <div class="showcase-info">
+
+                    <span>
+                        FEATURED VISUAL
+                    </span>
+
+
+                    <h3>
+                        Cinematic Brand Story
+                    </h3>
+
+
+                    <p>
+
+                        Visual storytelling built to make your audience
+                        stop, watch and remember.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="showcase-side">
+
+
+                <div class="mini-showcase reveal-right">
+
+
+                    <img
+                        src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1000&q=85"
+                        alt="Video camera production"
+                        loading="lazy"
+                    >
+
+
+                    <div class="mini-text">
+
+                        <h4>
+                            Behind the Frame
+                        </h4>
+
+                        <p>
+                            Production • Direction • Camera
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="mini-showcase reveal-right">
+
+
+                    <img
+                        src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=85"
+                        alt="Film production"
+                        loading="lazy"
+                    >
+
+
+                    <div class="mini-text">
+
+                        <h4>
+                            Crafted in Motion
+                        </h4>
+
+                        <p>
+                            Editing • Colour • Sound • Motion
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     WHY VIDEO
+========================================================== -->
+
+<section class="video-section">
+
+    <div class="section-inner">
+
+
+        <div class="why-grid">
+
+
+            <div class="why-visual reveal-left">
+
+                <div class="lens"></div>
+
+            </div>
+
+
+
+            <div class="reveal-right">
+
+
+                <div class="section-kicker">
+                    THE PIXEL NEST APPROACH
+                </div>
+
+
+                <h2 class="section-title">
+
+                    More than recording.
+                    We create an experience.
+
+                </h2>
+
+
+                <p class="section-description mb-4">
+
+                    Great video isn't only about having a camera.
+                    It is about understanding the story, audience,
+                    atmosphere and purpose behind every shot.
+
+                </p>
+
+
+                <div class="why-list">
+
+
+                    <div class="why-item">
+
+                        <div class="why-icon">
+
+                            <i class="bi bi-stars"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Creative Direction
+                            </h4>
+
+
+                            <p>
+
+                                We shape the visual idea before the
+                                camera starts rolling.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="why-item">
+
+                        <div class="why-icon">
+
+                            <i class="bi bi-camera"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Intentional Cinematography
+                            </h4>
+
+
+                            <p>
+
+                                Composition, movement, lighting and
+                                framing are planned around the story.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="why-item">
+
+                        <div class="why-icon">
+
+                            <i class="bi bi-soundwave"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Complete Post Production
+                            </h4>
+
+
+                            <p>
+
+                                Editing, sound design, colour and
+                                motion graphics bring the final piece together.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="why-item">
+
+                        <div class="why-icon">
+
+                            <i class="bi bi-phone"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Platform Ready
+                            </h4>
+
+
+                            <p>
+
+                                Content can be prepared for websites,
+                                YouTube, Instagram, reels and campaigns.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     A MESSAGE FROM THE HEAD OF VIDEOGRAPHY
+========================================================== -->
+
+<section class="videography-lead-section" id="videography-lead">
+
+    <div class="videography-lead-inner">
+
+        <div class="videography-lead-photo-wrap reveal-left">
+
+            <img
+                src="img/IMG_7128.JPG.jpeg"
+                alt="Jerin Jose, Head of Videography "
+                class="videography-lead-photo"
+                loading="lazy"
+            >
+
+            <div class="videography-lead-photo-tag">
+                <strong>Jerin Jose</strong>
+                <span>Head of Videography</span>
+            </div>
+
+        </div>
+
+        <div class="videography-lead-copy reveal-right">
+
+            <div class="section-kicker">
+                A MESSAGE FROM OUR TEAM
+            </div>
+
+            <h2 class="section-title">
+                Every story deserves to be seen
+                <span class="gradient">with meaning.</span>
+            </h2>
+
+            <div class="videography-lead-message">
+
+                <p>
+                    For me, videography is more than capturing what happens
+                    in front of a camera. It is about noticing the little
+                    details, understanding the emotion behind a moment and
+                    bringing those moments together to tell a story.
+                </p>
+
+                <p>
+                    At Pixel Nest Digital, my aim is to create videos that
+                    feel authentic, thoughtful and memorable. Whether it is
+                    a brand film, a special event or a creative project,
+                    every frame is an opportunity to communicate something
+                    meaningful.
+                </p>
+
+                <p>
+                    I look forward to working with you, understanding your
+                    vision and turning your ideas into visual stories that
+                    people can connect with.
+                </p>
+
+            </div>
+
+            <div class="videography-lead-signature">
+
+                <div class="videography-lead-signature-mark">
+                    <i class="bi bi-camera-reels"></i>
+                </div>
+
+                <div>
+                    <strong>Jerin Jose</strong>
+                    <span>Head of Videography · Pixel Nest Digital</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PROCESS
+========================================================== -->
+
+<section class="process-section">
+
+    <div class="section-inner">
+
+
+        <div class="section-heading reveal">
+
+
+            <div class="section-kicker">
+                OUR PROCESS
+            </div>
+
+
+            <h2 class="section-title">
+                From idea to final cut.
+            </h2>
+
+
+            <p class="section-description">
+
+                A clear creative process keeps the production focused,
+                efficient and aligned with your goals.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="process-grid">
+
+
+            <div class="process-card reveal">
+
+                <div class="process-number">
+                    01
+                </div>
+
+
+                <h3>
+                    Discover
+                </h3>
+
+
+                <p>
+
+                    We understand your brand, audience, objective and
+                    the story you want to communicate.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="process-card reveal">
+
+                <div class="process-number">
+                    02
+                </div>
+
+
+                <h3>
+                    Plan
+                </h3>
+
+
+                <p>
+
+                    Concepts, scripts, shot lists, locations and
+                    production requirements are planned.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="process-card reveal">
+
+                <div class="process-number">
+                    03
+                </div>
+
+
+                <h3>
+                    Produce
+                </h3>
+
+
+                <p>
+
+                    We capture the footage with attention to framing,
+                    movement, lighting and detail.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="process-card reveal">
+
+                <div class="process-number">
+                    04
+                </div>
+
+
+                <h3>
+                    Refine
+                </h3>
+
+
+                <p>
+
+                    Editing, sound, colour and motion bring the
+                    finished story together.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     STATS
+========================================================== -->
+
+<section class="stats-section">
+
+    <div class="stats-grid">
+
+
+        <div class="stat reveal">
+
+            <strong>
+                4K
+            </strong>
+
+            <span>
+                Production Ready
+            </span>
+
+        </div>
+
+
+        <div class="stat reveal">
+
+            <strong>
+                24+
+            </strong>
+
+            <span>
+                Cinematic FPS
+            </span>
+
+        </div>
+
+
+        <div class="stat reveal">
+
+            <strong>
+                360°
+            </strong>
+
+            <span>
+                Creative Approach
+            </span>
+
+        </div>
+
+
+        <div class="stat reveal">
+
+            <strong>
+                ∞
+            </strong>
+
+            <span>
+                Ideas in Motion
+            </span>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     CTA
+========================================================== -->
+
+<section class="video-cta">
+
+    <div class="cta-glow"></div>
+
+
+    <div class="cta-content reveal">
+
+
+        <div class="section-kicker">
+            LET'S CREATE
+        </div>
+
+
+        <h2>
+            Your next story deserves to move.
+        </h2>
+
+
+        <p>
+
+            Tell us what you want to create and let's turn your idea
+            into a visual experience with Pixel Nest Digital.
+
+        </p>
+
+
+     <a
+    href="https://wa.me/917736755820?text=Hello%20JO-GEO%20Web%20Studio%2C%20I%20want%20to%20create%20a%20video."
+    target="_blank"
+    rel="noopener"
+    class="hero-secondary"
+>
+
+            Start Your Video Project
+
+            <i class="bi bi-whatsapp"></i>
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================== -->
+
+<footer>
+
+
+    <p>
+        © 2026 JO-GEO Web Studio. All rights reserved.
+    </p>
+
+
+    <p>
+
+        <strong>
+            Technology • Creativity • Digital Solutions
+        </strong>
+
+    </p>
+
+
+</footer>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================== -->
+
+<script>
+
+
+    /* =====================================================
+       HEADER SCROLL EFFECT
+    ====================================================== */
+
+    const pndHeader =
+        document.getElementById("pndHeader");
+
+
+    window.addEventListener(
+        "scroll",
+        function () {
+
+            if (window.scrollY > 30) {
+
+                pndHeader.classList.add("scrolled");
+
+            } else {
+
+                pndHeader.classList.remove("scrolled");
+
+            }
+
+        }
+    );
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    const mobileMenuBtn =
+        document.getElementById("mobileMenuBtn");
+
+
+    const mobileMenu =
+        document.getElementById("mobileMenu");
+
+
+    const mobileCloseBtn =
+        document.getElementById("mobileCloseBtn");
+
+
+    const mobileOverlay =
+        document.getElementById("mobileOverlay");
+
+
+
+    function openMobileMenu() {
+
+        mobileMenu.classList.add("active");
+
+        mobileOverlay.classList.add("active");
+
+
+        mobileMenu.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+
+        mobileMenuBtn.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+
+        document.body.style.overflow =
+            "hidden";
+
+    }
+
+
+
+    function closeMobileMenu() {
+
+        mobileMenu.classList.remove("active");
+
+        mobileOverlay.classList.remove("active");
+
+
+        mobileMenu.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+
+        mobileMenuBtn.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+
+        document.body.style.overflow =
+            "";
+
+    }
+
+
+
+    mobileMenuBtn.addEventListener(
+        "click",
+        openMobileMenu
+    );
+
+
+    mobileCloseBtn.addEventListener(
+        "click",
+        closeMobileMenu
+    );
+
+
+    mobileOverlay.addEventListener(
+        "click",
+        closeMobileMenu
+    );
+
+
+
+    /* =====================================================
+       CLOSE MOBILE MENU WHEN NORMAL LINK IS CLICKED
+    ====================================================== */
+
+    document
+        .querySelectorAll(
+            ".pnd-mobile-link"
+        )
+        .forEach(
+            function (link) {
+
+                link.addEventListener(
+                    "click",
+                    closeMobileMenu
+                );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       CLOSE WITH ESCAPE
+    ====================================================== */
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape" &&
+                mobileMenu.classList.contains("active")
+            ) {
+
+                closeMobileMenu();
+
+            }
+
+        }
+    );
+
+
+
+
+    /* =====================================================
+       DESKTOP SERVICES DROPDOWN
+
+       CLICK SERVICES:
+       OPEN / CLOSE
+
+       HOVER:
+       ALSO OPENS ON DESKTOP
+    ====================================================== */
+
+    const desktopServices =
+        document.querySelector(".pnd-dropdown");
+
+    const desktopServicesLink =
+        desktopServices
+            ? desktopServices.querySelector(".pnd-nav-link")
+            : null;
+
+    if (
+        desktopServices &&
+        desktopServicesLink
+    ) {
+
+        desktopServicesLink.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+                const isOpen =
+                    desktopServices.classList.contains("open");
+
+                desktopServices.classList.toggle(
+                    "open",
+                    !isOpen
+                );
+
+            }
+        );
+
+        document.addEventListener(
+            "click",
+            function (event) {
+
+                if (
+                    !desktopServices.contains(event.target)
+                ) {
+
+                    desktopServices.classList.remove(
+                        "open"
+                    );
+
+                }
+
+            }
+        );
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.key === "Escape"
+                ) {
+
+                    desktopServices.classList.remove(
+                        "open"
+                    );
+
+                }
+
+            }
+        );
+
+        desktopServices
+            .querySelectorAll(".pnd-dropdown-item")
+            .forEach(
+                function (item) {
+
+                    item.addEventListener(
+                        "click",
+                        function () {
+
+                            desktopServices.classList.remove(
+                                "open"
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+    }
+
+
+    /* =====================================================
+       MOBILE SERVICES DROPDOWN
+
+       IMPORTANT:
+       SERVICES ARE CLOSED BY DEFAULT.
+
+       CLICK SERVICES:
+       OPEN
+
+       CLICK SERVICES AGAIN:
+       CLOSE
+    ====================================================== */
+
+    const servicesBtn =
+        document.getElementById(
+            "mobileServicesBtn"
+        );
+
+
+    const servicesList =
+        document.getElementById(
+            "mobileServicesList"
+        );
+
+
+    if (
+        servicesBtn &&
+        servicesList
+    ) {
+
+        servicesBtn.addEventListener(
+            "click",
+            function () {
+
+
+                const isOpen =
+                    servicesBtn.getAttribute(
+                        "aria-expanded"
+                    ) === "true";
+
+
+                const newState =
+                    !isOpen;
+
+
+                servicesBtn.setAttribute(
+                    "aria-expanded",
+                    String(newState)
+                );
+
+
+                servicesList.classList.toggle(
+                    "active",
+                    newState
+                );
+
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       SCROLL REVEAL
+    ====================================================== */
+
+    const revealElements =
+        document.querySelectorAll(
+            ".reveal, .reveal-left, .reveal-right"
+        );
+
+
+    const revealObserver =
+        new IntersectionObserver(
+            function (
+                entries,
+                observer
+            ) {
+
+                entries.forEach(
+                    function (entry) {
+
+                        if (
+                            entry.isIntersecting
+                        ) {
+
+                            entry.target.classList.add(
+                                "show"
+                            );
+
+
+                            observer.unobserve(
+                                entry.target
+                            );
+
+                        }
+
+                    }
+                );
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+
+    revealElements.forEach(
+        function (element) {
+
+            revealObserver.observe(
+                element
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       3D CARD EFFECT — DESKTOP
+    ====================================================== */
+
+    const cards =
+        document.querySelectorAll(
+            ".service-card"
+        );
+
+
+    cards.forEach(
+        function (card) {
+
+
+            card.addEventListener(
+                "mousemove",
+                function (event) {
+
+
+                    if (
+                        window.innerWidth <= 1050
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    const rect =
+                        card.getBoundingClientRect();
+
+
+                    const x =
+                        event.clientX -
+                        rect.left;
+
+
+                    const y =
+                        event.clientY -
+                        rect.top;
+
+
+                    const centerX =
+                        rect.width / 2;
+
+
+                    const centerY =
+                        rect.height / 2;
+
+
+                    const rotateY =
+                        (
+                            (x - centerX) /
+                            centerX
+                        ) * 4;
+
+
+                    const rotateX =
+                        (
+                            (centerY - y) /
+                            centerY
+                        ) * 4;
+
+
+                    card.style.transform =
+                        `perspective(900px)
+                         rotateX(${rotateX}deg)
+                         rotateY(${rotateY}deg)
+                         translateY(-10px)`;
+
+                }
+            );
+
+
+            card.addEventListener(
+                "mouseleave",
+                function () {
+
+                    card.style.transform =
+                        "";
+
+                }
+            );
+
+
+        }
+    );
+
+
+
+    /* =====================================================
+       HERO CAMERA PARALLAX
+    ====================================================== */
+
+    const heroVisual =
+        document.querySelector(
+            ".hero-visual"
+        );
+
+
+    const cameraCard =
+        document.querySelector(
+            ".camera-card"
+        );
+
+
+    if (
+        heroVisual &&
+        cameraCard
+    ) {
+
+
+        heroVisual.addEventListener(
+            "mousemove",
+            function (event) {
+
+
+                if (
+                    window.innerWidth <= 1050
+                ) {
+
+                    return;
+
+                }
+
+
+                const rect =
+                    heroVisual.getBoundingClientRect();
+
+
+                const x =
+                    event.clientX -
+                    rect.left;
+
+
+                const y =
+                    event.clientY -
+                    rect.top;
+
+
+                const centerX =
+                    rect.width / 2;
+
+
+                const centerY =
+                    rect.height / 2;
+
+
+                const moveX =
+                    (x - centerX) / 35;
+
+
+                const moveY =
+                    (y - centerY) / 35;
+
+
+                cameraCard.style.transform =
+                    `rotateY(${-9 + moveX}deg)
+                     rotateX(${4 - moveY}deg)
+                     translateY(-4px)`;
+
+            }
+        );
+
+
+        heroVisual.addEventListener(
+            "mouseleave",
+            function () {
+
+                cameraCard.style.transform =
+                    "rotateY(-9deg) rotateX(4deg)";
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       SMOOTH ANCHOR SCROLL
+    ====================================================== */
+
+    document
+        .querySelectorAll(
+            'a[href^="#"]'
+        )
+        .forEach(
+            function (anchor) {
+
+
+                anchor.addEventListener(
+                    "click",
+                    function (event) {
+
+
+                        const targetId =
+                            this.getAttribute(
+                                "href"
+                            );
+
+
+                        if (
+                            targetId === "#" ||
+                            !targetId
+                        ) {
+
+                            return;
+
+                        }
+
+
+                        const target =
+                            document.querySelector(
+                                targetId
+                            );
+
+
+                        if (!target) {
+
+                            return;
+
+                        }
+
+
+                        event.preventDefault();
+
+
+                        const headerHeight =
+                            pndHeader.offsetHeight;
+
+
+                        const targetPosition =
+                            target.getBoundingClientRect().top +
+                            window.scrollY -
+                            headerHeight -
+                            15;
+
+
+                        window.scrollTo({
+
+                            top:
+                                targetPosition,
+
+                            behavior:
+                                "smooth"
+
+                        });
+
+                    }
+                );
+
+            }
+        );
+
+
+
+    /* =====================================================
+       PREVENT HORIZONTAL DRAGGING
+    ====================================================== */
+
+    window.addEventListener(
+        "load",
+        function () {
+
+            document.body.style.overflowX =
+                "hidden";
+
+        }
+    );
+
+
+
+/* =====================================================
+   FINAL RESPONSIVE JS SAFETY
+===================================================== */
+
+function pndResponsiveViewportFix() {
+
+    const mobile = window.innerWidth <= 600;
+    const tablet = window.innerWidth <= 1050;
+
+    /* Disable the mouse-driven 3D transform on touch/mobile.
+       This prevents transformed content from overflowing. */
+    if (mobile || tablet) {
+
+        if (typeof cameraCard !== "undefined" && cameraCard) {
+            cameraCard.style.transform = "none";
+        }
+
+    }
+
+}
+
+window.addEventListener("resize", pndResponsiveViewportFix);
+window.addEventListener("orientationchange", function () {
+    setTimeout(pndResponsiveViewportFix, 150);
+});
+
+window.addEventListener("load", pndResponsiveViewportFix);
+
+</script>
+
+
+</body>
+
+</html>
